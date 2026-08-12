@@ -39,13 +39,16 @@ export type Project = {
  * ── Open verification items (updated 2026-08-11) ────────────────────
  * Nothing below is invented; these are genuine source conflicts/gaps.
  *
- *  1. Human Detection (COMVIVA): dates absent from the CV entirely.
- *     Marked year "2022", inferred from the VTU degree window
- *     (Aug 2018 – Aug 2022). CONFIRM.
- *  2. Human Detection + Pest Detection are placeholders pending source
- *     material — no code has been reviewed for either, and their GitHub
- *     links still point at the profile root. Their copy comes from the
- *     CV only. Do not treat their claims as verified.
+ *  1. RESOLVED — COMVIVA ran Oct 2019 – Oct 2022 (confirmed by Gagan).
+ *     Human Detection now carries that span. Note the CV still shows no
+ *     dates for the COMVIVA role; add them there too.
+ *  2. Human Detection is now VERIFIED — code reviewed, rebuilt, and
+ *     published at github.com/Gunner28/human-detection-pipeline. Its
+ *     copy describes measured work. Note it is SSD MobileNet, NOT YOLO:
+ *     the CV's "YOLO and TensorFlow-based" line is wrong for this
+ *     project and should be corrected. Pest Detection remains an
+ *     unverified placeholder built from CV copy alone, with a GitHub
+ *     link still pointing at the profile root.
  *  3. Pest detection: the CV says "75,000 pest species" — almost
  *     certainly means 75,000 images across N species. Written below as
  *     images. CONFIRM. No accuracy figure appears in the current CV
@@ -139,24 +142,31 @@ export const projects: Project[] = [
     link: "",
   },
   {
-    slug: "human-detection-yolo",
-    name: "Human Detection Model (YOLO + TensorFlow)",
-    year: "2022",
-    status: "shipped",
+    slug: "human-detection-pipeline",
+    name: "Human Detection Pipeline",
+    year: "2019–2022",
+    status: "in-progress",
     featured: true,
     blurb:
-      "A YOLO and TensorFlow-based human detection model operating across image, video, and live webcam input, built during industry work and optimised to raise detection efficiency by 11%.",
+      "Person detection and tracking in video, built on an SSD MobileNet pipeline from a Comviva internship and since rebuilt with an evaluation harness — one that went on to disprove two of my own conclusions, including a published accuracy figure.",
     description: [
-      "A human detection model built on YOLO and TensorFlow, designed to work across three input modes: static images, recorded video, and a live webcam feed. Handling all three meant the pipeline had to cope with varying frame rates and quality without separate code paths per source.",
-      "The substantive engineering was in optimisation rather than initial training. Profiling the code and reordering data-processing priorities lifted detection efficiency by 11%, accelerating inference enough to make live webcam operation practical.",
+      "The brief at Comviva was audience targeting for banking and telecom advertising. The original deliverable was a notebook that loaded a TensorFlow frozen graph through OpenCV's DNN module and ran detection over an image, a recorded video, and a live webcam feed. That notebook is preserved unedited in the repository.",
+      "The rebuild kept the pipeline and added the parts needed to know whether it actually works. The first thing measurement exposed was a real defect: OpenCV's own non-maximum suppression is a silent no-op with this model. Sweeping its threshold from 0.6 down to 0.1 on an image containing one man and one car returned an identical five detections every time — three of them boxes on the same person. Since headcount was the metric the original brief depended on, every audience number the pipeline produced had been inflated by duplicates.",
+      "Tracking was then added to convert per-frame boxes into people, which is the difference between \"5.07 detections per frame\" and \"N unique people, mean dwell X seconds\". A parameter sweep immediately showed that the unique-person count ranged from 95 to 483 on identical footage depending purely on tracker settings — so it was a tuning artifact, not a measurement, and is documented as such rather than quoted.",
+      "The most useful result came from the evaluation harness catching its own author. A first accuracy pass concluded the detector missed 20% of large people. Benchmarking a second model then showed SSD MobileNet and YOLOv8 independently reporting nine people in a frame I had labelled five; visual review confirmed the models were right and my labels were biased low. That finding, and the claims it withdraws, are written up in full — the ground-truth file is stamped unreliable with its specific defects listed.",
     ],
     highlights: [
-      "Developed a YOLO and TensorFlow-based human detection model consuming image, video, and webcam input.",
-      "Increased detection model efficiency by 11% through code and data-processing optimisations, accelerating inference.",
-      "Built during industry project work, with findings compiled into technical reports supporting model-development decisions.",
+      "Found and fixed a silent library defect: OpenCV's dnn_DetectionModel ignores its nmsThreshold with this model, inflating every headcount. Replaced with suppression using IoU and containment, since one duplicate pair was 95% nested at only 0.28 IoU.",
+      "Built detection and tracking that yields unique-person counts, dwell time, peak concurrency, and the busiest-window signal the original ad-placement brief needed.",
+      "Demonstrated the unique-person metric was unreliable before publishing it — 95 to 483 across a tracker parameter sweep on identical footage.",
+      "Investigated and disproved my own hypothesis that scene cuts drove the inflation: a threshold sweep found roughly 3 real cuts rather than 152, isolating camera motion as the dominant cause.",
+      "Withdrew a published accuracy figure after two independent detectors agreed against the hand labels, and documented the labelling bias that caused it.",
+      "Benchmarked SSD MobileNet against YOLOv8n on identical frames and reported the comparison as inconclusive, since the differences were smaller than the labelling error.",
+      "Corrected the original notebook's blocking bugs: a mismatched label filename, cv2.videoCapture casing, malformed keyword arguments, and hardcoded absolute paths.",
+      "29 tests covering suppression, tracking, and evaluation metrics, none requiring a model download.",
     ],
-    stack: ["YOLO", "TensorFlow", "Computer Vision", "Python", "OpenCV"],
-    github: "https://github.com/Gunner28",
+    stack: ["Computer Vision", "OpenCV", "SSD MobileNet", "YOLOv8", "Python", "Evaluation"],
+    github: "https://github.com/Gunner28/human-detection-pipeline",
     link: "",
   },
 ];
