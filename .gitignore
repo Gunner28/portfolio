@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 _design_refs/
+
+# local-only: maps site slugs to project folders on this machine
+scripts/projects-local.json
