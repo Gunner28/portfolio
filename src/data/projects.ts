@@ -36,27 +36,44 @@ export type Project = {
  * },
  * ────────────────────────────────────────────────────────────────────
  *
- * ── Open verification items (updated 2026-08-11) ────────────────────
+ * ── Open verification items (updated 2026-11-27) ────────────────────
  * Nothing below is invented; these are genuine source conflicts/gaps.
  *
  *  1. RESOLVED — COMVIVA ran Oct 2019 – Oct 2022 (confirmed by Gagan).
  *     Human Detection now carries that span. Note the CV still shows no
  *     dates for the COMVIVA role; add them there too.
- *  2. Human Detection is now VERIFIED — code reviewed, rebuilt, and
- *     published at github.com/Gunner28/human-detection-pipeline. Its
- *     copy describes measured work. Note it is SSD MobileNet, NOT YOLO:
- *     the CV's "YOLO and TensorFlow-based" line is wrong for this
- *     project and should be corrected. Pest Detection remains an
- *     unverified placeholder built from CV copy alone, with a GitHub
- *     link still pointing at the profile root.
- *  3. Pest detection: the CV says "75,000 pest species" — almost
- *     certainly means 75,000 images across N species. Written below as
- *     images. CONFIRM. No accuracy figure appears in the current CV
- *     (an earlier draft said ~88%), so none is claimed.
+ *  2. Human Detection is VERIFIED and now BENCHMARKED — code reviewed,
+ *     rebuilt, published at github.com/Gunner28/human-detection-pipeline,
+ *     and scored on MOT17 by TrackEval. Every figure in its entry below
+ *     comes from that repository's README; nothing is carried over from
+ *     the pre-benchmark copy.
+ *     Both detector backends are real, behind one interface. YOLOv8n
+ *     (input <= 1280, confidence 0.25) produces the HEADLINE row. SSD
+ *     MobileNet v3 (320 fixed, confidence 0.50) is the baseline, remains
+ *     the DEFAULT in cli.py, and is the Apache-2.0 / no-PyTorch edge
+ *     path. An earlier note here read "it is SSD MobileNet, NOT YOLO" —
+ *     that is out of date, do not copy it forward. Separately,
+ *     "TensorFlow" only ever described the frozen-graph FORMAT that
+ *     OpenCV's DNN module reads, never a runtime dependency; the CV's
+ *     "YOLO and TensorFlow-based" line should still be corrected on that
+ *     point.
+ *  3. Pest Detection: DEMOTED to featured: false on 2026-11-27, so it
+ *     now appears only in /archive. Reasons: it remains an unverified
+ *     placeholder written from CV copy alone, its github field points at
+ *     the profile root rather than a repository, and its "75,000 pest
+ *     images" figure conflicts with the CV, which says "75,000 pest
+ *     species" — almost certainly meaning 75,000 images across N
+ *     species. Written below as images. CONFIRM, then re-feature. Its
+ *     copy was deliberately left untouched. No accuracy figure appears
+ *     in the current CV (an earlier draft said ~88%), so none is claimed.
  *  4. RAG assistant: end-to-end answer latency, answer accuracy, and
  *     throughput are NOT established — the live generation call has
  *     never been run (blocked on a Gemini API key). Retrieval metrics
  *     ARE measured and safe to cite. Do not invent the others.
+ *  5. ReportLine: github.com/Gunner28/reportline returned 404 when
+ *     checked on 2026-11-27, so the entry carries github: "" and the
+ *     site renders no link rather than a dead one. Fill it in once the
+ *     repository is public.
  *
  * Removed 2026-08-11: "Payroll Management System" and "Semantic Object
  * Detection System", to focus the portfolio on AI engineering. Both are
@@ -64,6 +81,33 @@ export type Project = {
  * ────────────────────────────────────────────────────────────────────
  */
 export const projects: Project[] = [
+  // github: "" on purpose — the link goes in once github.com/Gunner28/reportline is live (404 as of 2026-11-27).
+  {
+    slug: "reportline",
+    name: "ReportLine: AI-Agent Team, Full SDLC",
+    year: "2026",
+    status: "in-progress",
+    featured: true,
+    blurb:
+      "A privacy-first tool that turns lab reports from different laboratories into one timeline per test, built by a team of eight AI agents that I directed through every phase of the software development life cycle, from research to release and two further versions. Fictional patient data only.",
+    description: [
+      "A physician looking at one patient's blood tests often holds reports from three laboratories, each printing test names, units and dates differently. ReportLine puts each test on one timeline, keeps every printed value beside any converted one, and marks values against the lab's own printed range. From the first day it was settled what it never does: diagnose or advise treatment. All data is fictional — ReportLine has not been used with real patients.",
+      "The project ran from 20 October to 13 November 2026, the way a software company runs one, except that every role was an AI agent (Claude Code): product analyst, architect, developer, QA engineer, security reviewer, clinical reviewer, technical writer and product strategist. A lead session handed out one phase at a time and checked each result by script; nothing moved on without my approval at a written gate. Each phase ended in a reviewed document — thirty review files in docs/reviews/ — so any session could pick up the work.",
+      "Version one was a single HTML file with no server. Version two widened the scope to a local FastAPI and SQLite app that listens on 127.0.0.1 only, reads photos of paper reports with Tesseract, keeps all clinical logic in one reader on the server, and sends nothing off the computer. A photo row reaches the timeline only after a person types what the image shows and it matches exactly, and a parity test proves the new reader gives the same answers as version one. Version three was front-end and UI/UX design: a dashboard with design tokens, light and dark themes, and a glass style chosen through a SWOT analysis.",
+      "Version two's release is deliberately blocked until named people sign off the safety wording; the release notes say so plainly. The project became the case study for a seminar on software engineering practice, presented alongside a lecture on the SDLC, Agile, Scrum, Kanban and Lean.",
+    ],
+    highlights: [
+      "Directed eight role-based AI agents — product analyst, architect, developer, QA engineer, security reviewer, clinical reviewer, technical writer and product strategist — through a full ten-phase SDLC, approving every phase at a written gate.",
+      "Turned the brief into 9 user stories and 43 yes/no acceptance criteria; version one passed 46 of 46 criteria in Chrome and 46 of 46 in Firefox after 11 tracked fixes.",
+      "Expanded to 130 written requirements for version two — local FastAPI/SQLite server, OCR with typed human confirmation, all clinical logic in one server-side reader — with 572 Python tests and 128 page unit tests passing.",
+      "Held version two's browser gate: a full pass in Chrome, and 308 of 312 checks in Firefox with 4 unable to run and 0 failing; 117 of the 130 requirements are tested by script.",
+      "Caught a safety risk through clinical review: a misprinted 19O could read as 190, so unreadable values are marked 'needs review' with a reason, never guessed.",
+      "Redesigned the dashboard UI/UX with design tokens and automated contrast tests, choosing the visual style through a SWOT decision.",
+    ],
+    stack: ["Claude Code", "AI Agents", "Python", "FastAPI", "SQLite", "TypeScript", "Vite", "Tesseract OCR", "UI/UX"],
+    github: "",
+    link: "",
+  },
   {
     slug: "rag-research-assistant",
     name: "RAG-Powered Research Assistant",
@@ -124,7 +168,7 @@ export const projects: Project[] = [
     name: "AI-Powered Pest Detection",
     year: "2022",
     status: "shipped",
-    featured: true,
+    featured: false,
     blurb:
       "An agricultural computer-vision system trained on 75,000 pest images, distinguishing beneficial from harmful species and delivering AI-driven treatment recommendations for precision agriculture.",
     description: [
@@ -148,24 +192,27 @@ export const projects: Project[] = [
     status: "in-progress",
     featured: true,
     blurb:
-      "Person detection and tracking in video, built on an SSD MobileNet pipeline from a Comviva internship and since rebuilt with an evaluation harness — one that went on to disprove two of my own conclusions, including a published accuracy figure.",
+      "Person detection and tracking in video, scored on the public MOT17 benchmark by TrackEval rather than asserted: HOTA 41.99, IDF1 50.32, MOTA 43.87, at 16.8 fps end to end on CPU. Two detector backends behind one interface, and a three-command path that lets anyone else reproduce the number.",
     description: [
-      "The brief at Comviva was audience targeting for banking and telecom advertising. The original deliverable was a notebook that loaded a TensorFlow frozen graph through OpenCV's DNN module and ran detection over an image, a recorded video, and a live webcam feed. That notebook is preserved unedited in the repository.",
-      "The rebuild kept the pipeline and added the parts needed to know whether it actually works. The first thing measurement exposed was a real defect: OpenCV's own non-maximum suppression is a silent no-op with this model. Sweeping its threshold from 0.6 down to 0.1 on an image containing one man and one car returned an identical five detections every time — three of them boxes on the same person. Since headcount was the metric the original brief depended on, every audience number the pipeline produced had been inflated by duplicates.",
-      "Tracking was then added to convert per-frame boxes into people, which is the difference between \"5.07 detections per frame\" and \"N unique people, mean dwell X seconds\". A parameter sweep immediately showed that the unique-person count ranged from 95 to 483 on identical footage depending purely on tracker settings — so it was a tuning artifact, not a measurement, and is documented as such rather than quoted.",
-      "The most useful result came from the evaluation harness catching its own author. A first accuracy pass concluded the detector missed 20% of large people. Benchmarking a second model then showed SSD MobileNet and YOLOv8 independently reporting nine people in a frame I had labelled five; visual review confirmed the models were right and my labels were biased low. That finding, and the claims it withdraws, are written up in full — the ground-truth file is stamped unreliable with its specific defects listed.",
+      "Detect people in video, follow each person across frames, and report where and when they appeared. Built at Comviva for audience analysis in advertising, and since rebuilt around detection, tracking and evaluation that someone else can check. The original notebook — a frozen graph loaded through OpenCV's DNN module — is preserved unedited in the repository; everything measured here is the rebuild.",
+      "The result is scored on the MOT17 train split: 7 sequences, 5,316 frames, 112,297 annotated pedestrian boxes, 546 distinct identities. Metrics are computed by TrackEval, the implementation behind the public MOTChallenge leaderboard, on the private-detections track. YOLOv8n at an input size of up to 1280 and confidence 0.25 gives HOTA 41.99, DetA 41.07, AssA 43.45, IDF1 50.32, MOTA 43.87 and MOTP 79.79 — recall 52.8% (59,342 of 112,297 ground-truth boxes) at 86.8% precision, running at 16.8 fps on CPU with detection and tracking together.",
+      "The benchmark is reproducible by design, because a figure nobody else can regenerate is not evidence. A setup script fetches TrackEval pinned to a specific commit and patches the NumPy 2.0 removals that would otherwise kill every evaluation, then asserts that none remain and that the package imports. A separate verify_mot17.py proves the dataset download is intact — all sequence folders present, each frame count matching its seqinfo.ini, contiguous frame numbering, every ground-truth row parsing with in-range values, no track id twice in one frame — before any number from it is trusted. Then one scoring script runs the pipeline and scores it.",
+      "Two detector backends sit behind one interface, so choosing one is a flag rather than a rewrite. SSD MobileNet v3 at a fixed 320 input and confidence 0.50 is the baseline and remains the default in the CLI: it runs through OpenCV's DNN module, which reads the TensorFlow frozen-graph format directly, so it deploys with neither TensorFlow nor PyTorch installed — Apache 2.0, and the edge path. It scores HOTA 15.62, IDF1 15.38, MOTA 3.47. YOLOv8n is the second backend and is what the headline row uses.",
+      "Measurement earned its keep twice over. OpenCV's dnn_DetectionModel accepts an nmsThreshold that has no effect with this model — sweeping it from 0.6 down to 0.1 returns identical output at every value — so suppression is implemented directly, scoring candidate pairs on IoU and on containment, because a nested duplicate can sit 95% inside a larger box while scoring only 0.28 IoU. The benchmark then showed that same containment rule removing real people in crowds, since someone standing behind someone else is genuinely 70%+ contained by them. Disabling it raises DetA from 25.66 to 27.72 but drops AssA from 36.27 to 29.91, so it stays enabled — and MOTA alone, which structurally underweights association, would have called the change a win. HOTA's factorisation into detection and association accuracy is what made the trade-off visible and attributable.",
+      "Detection and tracking are Stage 0 of the roadmap, and complete. The target application is audience-adaptive screens for telecom retail and retail banking: a screen that responds to how many people are in front of it and how long they have been there, under a hard constraint that no individual is ever identified. Everything the system knows comes from the geometry of movement — no faces, no demographic inference, no cross-visit tracking, nothing retained between visits; frames are processed and discarded, and only counts and durations persist. That is a stronger position than a compromise: faces are special-category biometric data under UK and EU GDPR, and in a walk-in branch the required consent cannot be obtained, so the design a compliance officer in either sector can sign off is the only one that ships.",
     ],
     highlights: [
-      "Found and fixed a silent library defect: OpenCV's dnn_DetectionModel ignores its nmsThreshold with this model, inflating every headcount. Replaced with suppression using IoU and containment, since one duplicate pair was 95% nested at only 0.28 IoU.",
-      "Built detection and tracking that yields unique-person counts, dwell time, peak concurrency, and the busiest-window signal the original ad-placement brief needed.",
-      "Demonstrated the unique-person metric was unreliable before publishing it — 95 to 483 across a tracker parameter sweep on identical footage.",
-      "Investigated and disproved my own hypothesis that scene cuts drove the inflation: a threshold sweep found roughly 3 real cuts rather than 152, isolating camera motion as the dominant cause.",
-      "Withdrew a published accuracy figure after two independent detectors agreed against the hand labels, and documented the labelling bias that caused it.",
-      "Benchmarked SSD MobileNet against YOLOv8n on identical frames and reported the comparison as inconclusive, since the differences were smaller than the labelling error.",
-      "Corrected the original notebook's blocking bugs: a mismatched label filename, cv2.videoCapture casing, malformed keyword arguments, and hardcoded absolute paths.",
-      "29 tests covering suppression, tracking, and evaluation metrics, none requiring a model download.",
+      "Scored the pipeline on the MOT17 train split — 7 sequences, 5,316 frames, 112,297 annotated pedestrian boxes, 546 identities — with metrics computed by TrackEval, the implementation behind the public MOTChallenge leaderboard.",
+      "YOLOv8n (input up to 1280, confidence 0.25) on the private-detections track: HOTA 41.99, DetA 41.07, AssA 43.45, IDF1 50.32, MOTA 43.87, MOTP 79.79.",
+      "Measured 52.8% recall (59,342 of 112,297 ground-truth boxes) at 86.8% precision, running 16.8 fps end to end on CPU.",
+      "Carried the pipeline from the SSD MobileNet v3 baseline (320 fixed, confidence 0.50) at HOTA 15.62, IDF1 15.38 and MOTA 3.47 to the headline row, keeping both backends behind one interface — SSD stays the default and the Apache-2.0, no-PyTorch edge path.",
+      "Made the benchmark reproducible in three commands: a pinned-and-patched TrackEval setup script, a verify_mot17.py integrity check over the dataset, and one scoring script.",
+      "Found that OpenCV's dnn_DetectionModel silently ignores its nmsThreshold with this model, and wrote suppression directly — scoring both IoU and containment, since one nested duplicate sat 95% inside a larger box at only 0.28 IoU.",
+      "Used HOTA's detection/association split to attribute a change a single metric would have hidden: dropping containment suppression lifts DetA from 25.66 to 27.72 but costs AssA 36.27 to 29.91, so it stays on — MOTA alone would have scored it a win.",
+      "Designed the downstream application to be GDPR-defensible by construction: audience-adaptive retail screens driven only by the geometry of movement — no faces, no demographic inference, no individual identification, nothing retained between visits.",
+      "54 tests across suppression, tracking, counting geometry, motion estimation and evaluation metrics, none requiring a weights download.",
     ],
-    stack: ["Computer Vision", "OpenCV", "SSD MobileNet", "YOLOv8", "Python", "Evaluation"],
+    stack: ["Computer Vision", "OpenCV", "YOLOv8", "SSD MobileNet", "MOT17", "TrackEval", "Python", "Evaluation"],
     github: "https://github.com/Gunner28/human-detection-pipeline",
     link: "",
   },
