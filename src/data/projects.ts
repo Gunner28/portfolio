@@ -11,6 +11,7 @@ export type Project = {
   highlights: string[]; // bullet achievements for the detail page
   stack: string[];
   github?: string;
+  repoPrivate?: boolean; // repository exists but is private: the page says so instead of linking
   link?: string; // live demo, if any
   writeup?: string; // external article/report, if any
 };
@@ -81,7 +82,7 @@ export type Project = {
  * ────────────────────────────────────────────────────────────────────
  */
 export const projects: Project[] = [
-  // github: "" on purpose — the link goes in once github.com/Gunner28/reportline is live (404 as of 2026-11-27).
+  // Repository github.com/Gunner28/reportline is private by choice (decided 2026-12-03): no link, page says "Private repository".
   {
     slug: "reportline",
     name: "ReportLine: AI-Agent Team, Full SDLC",
@@ -106,6 +107,7 @@ export const projects: Project[] = [
     ],
     stack: ["Claude Code", "AI Agents", "Python", "FastAPI", "SQLite", "TypeScript", "Vite", "Tesseract OCR", "UI/UX"],
     github: "",
+    repoPrivate: true,
     link: "",
   },
   {

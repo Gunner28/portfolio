@@ -70,6 +70,11 @@ export default async function ProjectPage({
             GitHub ↗
           </a>
         )}
+        {!project.github && project.repoPrivate && (
+          <span className="font-mono text-xs text-muted border border-wood-line px-3 py-1.5">
+            Private repository · available on request
+          </span>
+        )}
         {project.link && (
           <a
             href={project.link}

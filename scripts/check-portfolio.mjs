@@ -18,7 +18,7 @@ const entries = [...body.matchAll(/slug:\s*"([^"]+)",\s*\n\s*name:\s*"([^"]+)"/g
   const start = m.index, next = body.indexOf("slug:", start + 5);
   const chunk = body.slice(start, next < 0 ? undefined : next);
   const gh = (chunk.match(/github:\s*"([^"]*)"/) || [])[1];
-  return { slug: m[1], name: m[2], github: gh };
+  return { slug: m[1], name: m[2], github: gh, repoPrivate: /repoPrivate:\s*true/.test(chunk) };
 });
 const slugCount = (body.match(/^\s{4}slug:/gm) || []).length;
 if (entries.length !== slugCount) { console.error(`Parse check failed: ${entries.length} entries read, ${slugCount} slugs in file`); process.exit(2); }
@@ -46,7 +46,7 @@ for (const e of entries) {
       }
     }
   }
-  if (!e.github) issues.push("no GitHub link on the site (fine if the repository is private)");
+  if (!e.github && !e.repoPrivate) issues.push("no GitHub link on the site (fine if the repository is private)");
   else if (/github\.com\/Gunner28\/?$/.test(e.github)) issues.push("GitHub link points at the profile, not the repository");
   const firstWord = e.name.split(/[:(]/)[0].trim();
   if (!cv.includes(firstWord)) issues.push(`not in Resume/gagan-cv.md (looked for "${firstWord}")`);
