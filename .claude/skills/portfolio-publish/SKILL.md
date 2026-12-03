@@ -38,7 +38,7 @@ Next.js here is a newer version than you know: read `AGENTS.md` and `node_module
 ## 5. The approval gate — never skip
 - Show: the `git diff --stat`, the full diff of data files, the screenshot, and the LinkedIn text.
 - Ask once: approve, change wording, or drop. Do not commit or push before a clear yes in chat.
-- On yes: commit (message names the record id), push, then set the record's `status: published`, `published: <date>`, `targets: [...]` and add a Change log line.
+- On yes: commit (message names the record id), push, then deploy: pushing does **not** update the site (Vercel is not connected to GitHub). Run `npx --yes vercel@latest deploy --prod --yes` from the repo root, then prove it: `curl -s https://portfolio-kappa-teal-68.vercel.app/<path>` must contain the new text. Then set the record's `status: published`, `published: <date>`, `targets: [...]` and add a Change log line.
 - CV: edit `gagan-cv.md` and `.tex` only after the same yes; he compiles the .tex in Overleaf himself.
 - LinkedIn: never post or edit his profile. Hand him the drafted text and tell him which section to paste it into.
 
