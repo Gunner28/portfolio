@@ -49,19 +49,6 @@ const extraPages = [
 // "November 2023 – January 2024" -> "Nov 2023 – Jan 2024": fits the date column on one line
 const shortPeriod = (p: string) => p.replace(/\b([A-Z][a-z]{2})[a-z]+/g, "$1");
 
-// Dates as a library due-date stamp: brass ink box, slightly tilted, one line per date
-function Stamp({ lines }: { lines: string[] }) {
-  return (
-    <div>
-      <p className="inline-block -rotate-2 border-2 border-brass/70 px-2 py-1 text-center text-xs font-medium uppercase tracking-widest leading-snug text-brass">
-        {lines.map((l) => (
-          <span key={l} className="block">{l}</span>
-        ))}
-      </p>
-    </div>
-  );
-}
-
 function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 flex flex-col gap-2">
@@ -184,54 +171,50 @@ export default function Home() {
 
       <section id="experience" className="scroll-mt-24">
         <SectionHeader title="Experience" />
-        <p className="-mt-6 mb-4 text-xs text-brass tracking-widest uppercase">Borrowing record</p>
-        <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
+        {/* Same box as a project card, minus the link: dates where a project shows its year */}
+        <div className="flex flex-col gap-6">
           {experience.map((job) => (
             <Reveal key={job.title + job.company}>
-              <div className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-3 py-8">
-                <Stamp lines={shortPeriod(job.period).split(" – ")} />
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-foreground leading-snug">{job.title}</h3>
-                  <p className="mt-0.5 text-sm">
-                    <span className="font-medium text-brass-bright">{job.company}</span>
-                    <span className="text-muted"> · {job.location}</span>
-                  </p>
-                  <Bullets items={job.bullets.slice(0, 3)} />
-                  {job.bullets.length > 3 && (
-                    <details className="group/more mt-2">
-                      <summary className="cursor-pointer text-xs uppercase tracking-widest text-brass hover:text-brass-bright list-none">
-                        <span className="group-open/more:hidden">+ {job.bullets.length - 3} more</span>
-                        <span className="hidden group-open/more:inline">− Show less</span>
-                      </summary>
-                      <Bullets items={job.bullets.slice(3)} />
-                    </details>
-                  )}
+              <article className="border border-wood-line bg-card p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="font-serif text-xl font-semibold text-foreground">{job.title}</h3>
+                  <span className="shrink-0 pt-1 text-xs text-muted">{shortPeriod(job.period)}</span>
                 </div>
-              </div>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs uppercase tracking-widest">
+                  <span className="border border-brass/50 px-2 py-0.5 text-brass">{job.company}</span>
+                  <span className="border border-wood-line px-2 py-0.5 text-muted">{job.location}</span>
+                </div>
+                <Bullets items={job.bullets.slice(0, 3)} />
+                {job.bullets.length > 3 && (
+                  <details className="group/more mt-2">
+                    <summary className="cursor-pointer text-xs uppercase tracking-widest text-brass hover:text-brass-bright list-none">
+                      <span className="group-open/more:hidden">+ {job.bullets.length - 3} more</span>
+                      <span className="hidden group-open/more:inline">− Show less</span>
+                    </summary>
+                    <Bullets items={job.bullets.slice(3)} />
+                  </details>
+                )}
+              </article>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={80}>
-          <h3 className="mt-14 mb-2 text-xs text-brass tracking-widest">EDUCATION &amp; CERTIFICATION</h3>
-          <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
+          <h3 className="mt-14 mb-4 text-xs text-brass tracking-widest">EDUCATION &amp; CERTIFICATION</h3>
+          <div className="grid sm:grid-cols-2 gap-4">
             {education.map((edu) => (
-              <div key={edu.school} className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-1 py-5">
-                <Stamp lines={shortPeriod(edu.period).split(" – ")} />
-                <div>
-                  <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{edu.program}, {edu.field}</h4>
-                  <p className="mt-0.5 text-sm text-muted">{edu.school}</p>
-                </div>
-              </div>
+              <article key={edu.school} className="border border-wood-line bg-card p-5">
+                <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{edu.program}</h4>
+                <p className="mt-1 text-sm text-foreground/80">{edu.field}</p>
+                <p className="mt-3 text-xs text-muted">{edu.school}</p>
+                <p className="text-xs text-muted">{shortPeriod(edu.period)}</p>
+              </article>
             ))}
             {certifications.map((cert) => (
-              <div key={cert.name} className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-1 py-5">
-                <Stamp lines={["Certified"]} />
-                <div>
-                  <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{cert.name}</h4>
-                  <p className="mt-0.5 text-sm text-muted">{cert.issuer}</p>
-                </div>
-              </div>
+              <article key={cert.name} className="border border-wood-line bg-card p-5">
+                <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{cert.name}</h4>
+                <p className="mt-3 text-xs text-muted">{cert.issuer} · Certification</p>
+              </article>
             ))}
           </div>
         </Reveal>
