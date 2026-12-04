@@ -42,9 +42,10 @@ export type Project = {
  * ── Open verification items (updated 2026-11-27) ────────────────────
  * Nothing below is invented; these are genuine source conflicts/gaps.
  *
- *  1. RESOLVED — COMVIVA ran Oct 2019 – Oct 2022 (confirmed by Gagan).
- *     Human Detection now carries that span. Note the CV still shows no
- *     dates for the COMVIVA role; add them there too.
+ *  1. RESOLVED 2026-12-05 — Gagan gave COMVIVA as Oct 2021 – Oct 2022 and
+ *     ICRIS as Oct 2019 – Sep 2021, replacing the earlier "Oct 2019 – Oct
+ *     2022" note. Human Detection: started 2021, picked back up 2026.
+ *     CV source now carries the COMVIVA dates.
  *  2. Human Detection is VERIFIED and now BENCHMARKED — code reviewed,
  *     rebuilt, published at github.com/Gunner28/human-detection-pipeline,
  *     and scored on MOT17 by TrackEval. Every figure in its entry below
@@ -146,7 +147,7 @@ export const projects: Project[] = [
     slug: "dev-pulse",
     name: "Dev-Pulse: Custom Mac Hardware Monitor",
     year: "2026",
-    status: "in-progress",
+    status: "shipped", // 0.2.0 released 2026-08-11 (CHANGELOG.md); Gagan, 2026-12-05
     featured: true,
     blurb:
       "Apple Silicon telemetry for machine-learning workloads. Bracket a training run and it answers the question you actually have afterwards: what was holding it back — the GPU, the CPU, memory, or I/O — with the evidence behind the verdict.",
@@ -195,7 +196,7 @@ export const projects: Project[] = [
   {
     slug: "human-detection-pipeline",
     name: "Human Detection Pipeline",
-    year: "2019–2022",
+    year: "2021, 2026", // started 2021, picked back up 2026 (Gagan, 2026-12-05)
     status: "in-progress",
     featured: true,
     blurb:
