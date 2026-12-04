@@ -116,11 +116,11 @@ export default function Sidebar() {
           <p className="text-xs text-brass mb-3 tracking-widest">
             {profile.location.toUpperCase()}
           </p>
-          <h1 className="font-serif text-4xl font-bold text-foreground leading-tight">
+          <h1 className="font-serif text-5xl font-bold text-foreground leading-[1.05]">
             {profile.name}
           </h1>
-          <p className="mt-3 text-lg font-medium tracking-tight text-foreground/90">{profile.headline}</p>
-          <p className="mt-4 text-base text-muted leading-relaxed max-w-sm">{profile.pitch}</p>
+          <p className="mt-4 text-xl font-medium text-brass-bright">{profile.headline}</p>
+          <p className="mt-4 text-base text-foreground/80 leading-relaxed max-w-sm">{profile.pitch}</p>
         </div>
 
         <nav className="mt-10">

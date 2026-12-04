@@ -60,44 +60,57 @@ const extraPages = [
   { href: "/card", label: "Library card", on: features.card },
 ];
 
+// "November 2023 – January 2024" -> "Nov 2023 – Jan 2024": fits the date column on one line
+const shortPeriod = (p: string) => p.replace(/\b([A-Z][a-z]{2})[a-z]+/g, "$1");
+
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-3 flex flex-col gap-2">
+      {items.map((b) => (
+        <li key={b} className="text-sm text-foreground/80 leading-relaxed pl-4 relative before:content-['–'] before:absolute before:left-0 before:text-brass">
+          {b}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Home() {
   return (
     <div className="w-full py-16 lg:py-24 flex flex-col gap-28">
       <section id="about" className="scroll-mt-24">
         {/* Phone has no sidebar: give it the same headline */}
         <div className="lg:hidden mb-16">
-          <p className="text-xl font-medium tracking-tight text-foreground/90">{profile.headline}</p>
-          <p className="mt-3 text-base text-muted leading-relaxed">{profile.pitch}</p>
+          <p className="text-xl font-medium text-brass-bright">{profile.headline}</p>
+          <p className="mt-3 text-base text-foreground/80 leading-relaxed">{profile.pitch}</p>
         </div>
         <SectionHeader title="About" />
 
+        {/* Introduction leads: who, then the proof */}
+        <Reveal>
+          <p className="text-lg sm:text-xl leading-relaxed text-foreground/90">
+            {profile.bio}
+          </p>
+        </Reveal>
 
         <Reveal delay={80}>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-wood-line border border-wood-line">
+          <div className="mt-10 grid grid-cols-2 gap-px bg-wood-line border border-wood-line">
             {stats.map((s) => (
               <Link
                 key={s.label}
                 href={`/projects/${s.slug}`}
-                className="group bg-background px-2 py-4 sm:p-4 text-center hover:bg-card transition-colors"
+                className="group bg-background px-4 py-5 sm:px-6 sm:py-6 hover:bg-card transition-colors"
               >
-                <span className="block font-serif text-2xl sm:text-3xl font-bold text-brass-bright">
+                <span className="block font-serif text-3xl sm:text-4xl font-bold text-brass-bright">
                   <CountUp end={s.end} decimals={s.decimals} suffix={s.suffix} />
                 </span>
-                <span className="mt-1 block text-sm text-muted leading-tight">{s.label}</span>
-                <span className="mt-1 block text-xs tracking-widest text-brass/70 group-hover:text-brass uppercase">
-                  {s.project}
-                  {/* Arrow hidden on phones so the label fits one line; the whole tile is the link */}
-                  <span className="hidden sm:inline">&nbsp;→</span>
+                <span className="mt-2 block text-sm text-foreground/80 leading-snug">{s.label}</span>
+                <span className="mt-2 block text-xs tracking-widest text-brass/70 group-hover:text-brass uppercase">
+                  {s.project} →
                 </span>
               </Link>
             ))}
           </div>
-        </Reveal>
-
-        <Reveal>
-          <p className="mt-10 text-base sm:text-lg leading-relaxed text-foreground/90">
-            {profile.bio}
-          </p>
         </Reveal>
 
         <Reveal delay={80}>
@@ -194,52 +207,54 @@ export default function Home() {
 
       <section id="experience" className="scroll-mt-24">
         <SectionHeader title="Experience" />
-        <div className="flex flex-col">
-          {experience.map((job, idx) => (
-            <Reveal key={job.title + job.company} delay={idx * 60}>
-              <div className="group relative border-l-2 border-wood-line hover:border-brass pl-6 pb-12 last:pb-0 transition-colors">
-                <span className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-panel border-2 border-wood-line group-hover:border-brass-bright transition-colors" />
-                <p className="text-xs text-muted mb-1">{job.period} · {job.location}</p>
-                <h3 className="font-serif text-xl font-semibold text-foreground">
-                  {job.title} <span className="text-brass">@ {job.company}</span>
-                </h3>
-                <ul className="mt-3 flex flex-col gap-2">
-                  {job.bullets.map((bullet, i) => (
-                    <li key={i} className="text-sm text-foreground/80 leading-relaxed pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-muted">
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
+        <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
+          {experience.map((job) => (
+            <Reveal key={job.title + job.company}>
+              <div className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-2 py-8">
+                <div className="text-xs text-muted leading-relaxed">
+                  <p className="text-brass">{shortPeriod(job.period)}</p>
+                  <p>{job.location}</p>
+                </div>
+                <div>
+                  <h3 className="font-serif text-xl font-semibold text-foreground leading-snug">{job.title}</h3>
+                  <p className="mt-0.5 text-sm font-medium text-brass-bright">{job.company}</p>
+                  <Bullets items={job.bullets.slice(0, 3)} />
+                  {job.bullets.length > 3 && (
+                    <details className="group/more mt-2">
+                      <summary className="cursor-pointer text-xs uppercase tracking-widest text-brass hover:text-brass-bright list-none">
+                        <span className="group-open/more:hidden">+ {job.bullets.length - 3} more</span>
+                        <span className="hidden group-open/more:inline">− Show less</span>
+                      </summary>
+                      <Bullets items={job.bullets.slice(3)} />
+                    </details>
+                  )}
+                </div>
               </div>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={80}>
-          <div className="mt-16 grid sm:grid-cols-2 gap-6">
-            <div>
-              <h3 className="text-xs text-brass tracking-widest mb-2">EDUCATION</h3>
-              <ul className="flex flex-col gap-3">
-                {education.map((edu) => (
-                  <li key={edu.school}>
-                    <p className="text-sm text-foreground">{edu.program}</p>
-                    <p className="text-xs text-muted">{edu.field} — {edu.school}</p>
-                    <p className="text-xs text-muted">{edu.period}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs text-brass tracking-widest mb-2">CERTIFICATIONS</h3>
-              <ul className="flex flex-col gap-3">
-                {certifications.map((cert) => (
-                  <li key={cert.name}>
-                    <p className="text-sm text-foreground">{cert.name}</p>
-                    <p className="text-xs text-muted">{cert.issuer}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <h3 className="mt-14 mb-2 text-xs text-brass tracking-widest">EDUCATION &amp; CERTIFICATION</h3>
+          <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
+            {education.map((edu) => (
+              <div key={edu.school} className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-1 py-5">
+                <p className="text-xs text-brass leading-relaxed">{shortPeriod(edu.period)}</p>
+                <div>
+                  <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{edu.program}, {edu.field}</h4>
+                  <p className="mt-0.5 text-sm text-muted">{edu.school}</p>
+                </div>
+              </div>
+            ))}
+            {certifications.map((cert) => (
+              <div key={cert.name} className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-1 py-5">
+                <p className="text-xs text-brass leading-relaxed">Certification</p>
+                <div>
+                  <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{cert.name}</h4>
+                  <p className="mt-0.5 text-sm text-muted">{cert.issuer}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </Reveal>
 
