@@ -7,7 +7,8 @@ export const profile = {
   email: "gaganutham.28@gmail.com",
   linkedin: "https://www.linkedin.com/in/gagan-purushotham-5a6478218/",
   github: "https://github.com/Gunner28",
-  bio: "I'm a Computer Science postgraduate and data specialist with a strong background in data science, machine learning, and advanced analytics. My experience spans developing sophisticated AI workflows — including computer vision models — alongside managing technical operations and cross-functional project delivery. Currently focused on data analysis, I turn complex datasets into clear, actionable strategies that drive real business value.",
+  // Chosen by Gagan 2026-12-05 (draft A). Facts: degree from CV + chat; employers and "AI agents" from experience below.
+  bio: "I'm an AI engineer with a Master of Data Science in Artificial Intelligence from La Trobe University. I build AI systems and then measure them against a public benchmark, a test suite or a set of test questions, and each project page shows how its numbers were measured. Before this I worked on computer vision at COMVIVA, security assessment at Practera, and automation with AI agents at Turtle Down Under.",
 };
 
 export const skills = [
