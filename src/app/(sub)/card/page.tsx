@@ -45,7 +45,7 @@ export default function LibraryCard() {
         <div className="mt-4 grid grid-cols-2 gap-4 text-xs text-[#4a3822]">
           <div>
             <p className="uppercase tracking-widest text-[#7a5c33]">Reader class</p>
-            <p className="mt-1">Data Scientist · AI Engineer</p>
+            <p className="mt-1">{profile.headline}</p>
           </div>
           <div>
             <p className="uppercase tracking-widest text-[#7a5c33]">Home branch</p>
