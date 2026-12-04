@@ -116,6 +116,19 @@ body {
   color: #3a2a16;
 }
 
+/* Justified paragraphs and bullets, like Word's Justify. In the base layer so any
+   Tailwind alignment class (text-center etc.) still wins. Hyphenation keeps narrow
+   phone columns from opening wide gaps between words. */
+@layer base {
+  p,
+  li {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
 /* Keyboard focus: a brass outline on anything reachable by Tab (mouse clicks stay clean) */
 :focus-visible {
   outline: 2px solid var(--brass-bright);
