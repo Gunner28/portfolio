@@ -29,6 +29,30 @@ export default function CommandPalette() {
 
   const actions = useMemo<Action[]>(
     () => [
+      // Contact actions first, ahead of navigation.
+      {
+        id: "resume",
+        label: "Open résumé (PDF)",
+        hint: "File",
+        run: () => window.open("/resume.pdf", "_blank", "noreferrer"),
+      },
+      {
+        id: "copy-email",
+        label: "Copy email address",
+        hint: profile.email,
+        run: async () => {
+          try {
+            await navigator.clipboard.writeText(profile.email);
+            toast("Email copied to clipboard");
+          } catch {
+            toast("Couldn't copy — long-press to select");
+          }
+        },
+      },
+      { id: "email", label: "Email me", hint: "Link", run: () => (window.location.href = `mailto:${profile.email}`) },
+      { id: "github", label: "Open GitHub", hint: "Link", run: () => window.open(profile.github, "_blank", "noreferrer") },
+      { id: "linkedin", label: "Open LinkedIn", hint: "Link", run: () => window.open(profile.linkedin, "_blank", "noreferrer") },
+      { id: "contact", label: "Go to Contact", hint: "Section", run: () => scrollTo("contact") },
       { id: "about", label: "Go to About", hint: "Section", run: () => scrollTo("about") },
       { id: "experience", label: "Go to Experience", hint: "Section", run: () => scrollTo("experience") },
       { id: "projects", label: "Go to Projects", hint: "Section", run: () => scrollTo("projects") },
@@ -62,28 +86,6 @@ export default function CommandPalette() {
         hint: "Project",
         run: () => (window.location.href = `/projects/${p.slug}`),
       })),
-      {
-        id: "resume",
-        label: "Open résumé (PDF)",
-        hint: "File",
-        run: () => window.open("/resume.pdf", "_blank", "noreferrer"),
-      },
-      {
-        id: "copy-email",
-        label: "Copy email address",
-        hint: profile.email,
-        run: async () => {
-          try {
-            await navigator.clipboard.writeText(profile.email);
-            toast("Email copied to clipboard");
-          } catch {
-            toast("Couldn't copy — long-press to select");
-          }
-        },
-      },
-      { id: "email", label: "Email me", hint: "Link", run: () => (window.location.href = `mailto:${profile.email}`) },
-      { id: "github", label: "Open GitHub", hint: "Link", run: () => window.open(profile.github, "_blank", "noreferrer") },
-      { id: "linkedin", label: "Open LinkedIn", hint: "Link", run: () => window.open(profile.linkedin, "_blank", "noreferrer") },
       { id: "theme", label: "Toggle light / dark", hint: "Lamp", run: () => window.dispatchEvent(new CustomEvent(UI_EVENTS.toggleTheme)) },
       { id: "ambient", label: "Toggle fireplace ambience", hint: "Sound", run: () => window.dispatchEvent(new CustomEvent(UI_EVENTS.toggleAmbient)) },
       { id: "top", label: "Back to top", hint: "Scroll", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },

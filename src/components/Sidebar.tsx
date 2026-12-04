@@ -75,21 +75,32 @@ export default function Sidebar() {
   return (
     <>
       {/* Mobile top bar */}
-      <header className="lg:hidden sticky top-0 z-40 flex items-center justify-between border-b border-wood-line bg-panel/95 backdrop-blur px-6 py-4">
-        <a href="#about" className="font-serif text-lg text-foreground">
+      <header className="lg:hidden sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-wood-line bg-panel/95 backdrop-blur px-6 py-4">
+        <a href="#about" className="font-serif text-sm min-[360px]:text-base min-[400px]:text-lg text-foreground whitespace-nowrap">
           Gagan Purushotham
         </a>
-        <div className="flex items-center gap-4">
-          <ThemeToggle />
-          <Ambient />
+        <div className="flex items-center gap-3 min-[400px]:gap-4">
+          <a
+            href="#contact"
+            className="font-mono text-xs uppercase tracking-[0.1em] bg-brass text-background hover:bg-brass-bright px-2.5 py-1.5 transition-colors"
+          >
+            Contact
+          </a>
+          <div className="hidden min-[360px]:block">
+            <ThemeToggle />
+          </div>
+          {/* Hidden, not unmounted, on narrow phones so the bar fits and sound state survives */}
+          <div className="hidden min-[440px]:block">
+            <Ambient />
+          </div>
           <button
             type="button"
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="font-mono text-xs border border-wood-line text-muted px-3 py-1.5"
+            className="font-mono text-sm leading-none border border-wood-line text-muted px-2.5 py-1.5"
           >
-            {open ? "Close" : "Menu"}
+            {open ? "✕" : "☰"}
           </button>
         </div>
       </header>
