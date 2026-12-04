@@ -23,7 +23,7 @@ export default function Uses() {
       <div className="mt-10 flex flex-col gap-12">
         {uses.map((group) => (
           <section key={group.group}>
-            <h2 className="font-mono text-xs text-brass tracking-widest uppercase mb-4">
+            <h2 className="text-xs text-brass tracking-widest uppercase mb-4">
               {group.group}
             </h2>
             <div className="flex flex-col">

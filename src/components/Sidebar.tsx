@@ -59,7 +59,7 @@ export default function Sidebar() {
               />
               <span
                 className={
-                  "font-mono text-xs uppercase tracking-[0.2em] transition-colors " +
+                  "text-xs uppercase tracking-widest transition-colors " +
                   (isActive ? "text-foreground" : "text-muted group-hover:text-foreground")
                 }
               >
@@ -82,7 +82,7 @@ export default function Sidebar() {
         <div className="flex items-center gap-3 min-[400px]:gap-4">
           <a
             href="#contact"
-            className="print:hidden font-mono text-xs uppercase tracking-[0.1em] bg-brass text-background hover:bg-brass-bright px-2.5 py-1.5 transition-colors"
+            className="print:hidden text-xs uppercase tracking-widest bg-brass text-background hover:bg-brass-bright px-2.5 py-1.5 transition-colors"
           >
             Contact
           </a>
@@ -98,7 +98,7 @@ export default function Sidebar() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="font-mono text-sm leading-none border border-wood-line text-muted px-2.5 py-1.5"
+            className="text-sm leading-none border border-wood-line text-muted px-2.5 py-1.5"
           >
             {open ? "✕" : "☰"}
           </button>
@@ -113,7 +113,7 @@ export default function Sidebar() {
       {/* Desktop sidebar — sticky, no partition, blends into the page */}
       <aside className="hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen lg:w-[42%] lg:justify-between lg:py-24 z-20">
         <div>
-          <p className="font-mono text-xs text-brass mb-3 tracking-wider">
+          <p className="text-xs text-brass mb-3 tracking-widest">
             {profile.location.toUpperCase()}
           </p>
           <h1 className="font-serif text-4xl font-bold text-foreground leading-tight">
@@ -171,7 +171,7 @@ export default function Sidebar() {
               onClick={() => window.dispatchEvent(new CustomEvent(UI_EVENTS.openPalette))}
               aria-label="Open command palette"
               title="Command palette (⌘K)"
-              className="ml-auto font-mono text-[11px] hover:text-brass-bright border border-wood-line hover:border-brass px-2 py-1 transition-colors"
+              className="ml-auto text-xs hover:text-brass-bright border border-wood-line hover:border-brass px-2 py-1 transition-colors"
             >
               ⌘K
             </button>

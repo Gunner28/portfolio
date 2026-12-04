@@ -41,7 +41,6 @@
   --color-brass-bright: var(--brass-bright);
   --color-ember: var(--ember);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-vintage-serif);
 }
 
@@ -120,6 +119,9 @@ body {
    Tailwind alignment class (text-center etc.) still wins. Hyphenation keeps narrow
    phone columns from opening wide gaps between words. */
 @layer base {
+  /* Two typefaces only: serif headings, sans everything else (browsers default kbd to monospace) */
+  kbd { font-family: inherit; }
+
   /* Tablet width and up only: phone columns are too narrow and open wide gaps */
   @media (min-width: 768px) {
     p,
@@ -189,7 +191,7 @@ body {
   a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 9px;
-    font-family: var(--font-mono), monospace;
+    font-family: var(--font-sans), sans-serif;
     color: var(--muted);
     word-break: break-all;
   }

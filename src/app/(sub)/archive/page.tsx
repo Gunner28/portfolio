@@ -26,7 +26,7 @@ export default function Archive() {
       <div className="mt-10 overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="font-mono text-xs uppercase tracking-widest text-brass">
+            <tr className="text-xs uppercase tracking-widest text-brass">
               <th className="py-3 pr-6 font-normal border-b border-wood-line">Year</th>
               <th className="py-3 pr-6 font-normal border-b border-wood-line">Project</th>
               <th className="py-3 pr-6 font-normal border-b border-wood-line">Lead figure</th>
@@ -36,7 +36,7 @@ export default function Archive() {
           <tbody>
             {sorted.map((p) => (
               <tr key={p.slug} className="group align-top">
-                <td className="py-4 pr-6 font-mono text-xs text-muted border-b border-wood-line">
+                <td className="py-4 pr-6 text-xs text-muted border-b border-wood-line">
                   {p.year}
                 </td>
                 <td className="py-4 pr-6 border-b border-wood-line">
@@ -46,11 +46,11 @@ export default function Archive() {
                   >
                     {p.name}
                   </Link>
-                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-muted">
+                  <span className="mt-1 block text-xs uppercase tracking-widest text-muted">
                     {p.status === "in-progress" ? "In progress" : p.status}
                     {p.github ? " · Open source" : p.repoPrivate ? " · Private repo" : ""}
                   </span>
-                  <span className="mt-1 block font-mono text-[11px] text-muted/80 leading-relaxed">
+                  <span className="mt-1 block text-xs text-muted/80 leading-relaxed">
                     {p.stack.join(" · ")}
                   </span>
                 </td>
@@ -58,14 +58,14 @@ export default function Archive() {
                   {p.proof ? (
                     <>
                       <span className="block font-serif text-lg font-bold text-brass-bright leading-none">{p.proof[0].value}</span>
-                      <span className="mt-1 block text-[11px] text-muted leading-tight">{p.proof[0].label}</span>
+                      <span className="mt-1 block text-xs text-muted leading-tight">{p.proof[0].label}</span>
                     </>
                   ) : (
                     <span className="text-xs text-muted">—</span>
                   )}
                 </td>
                 <td className="py-4 border-b border-wood-line">
-                  <div className="flex gap-3 font-mono text-xs">
+                  <div className="flex gap-3 text-xs">
                     <Link
                       href={`/projects/${p.slug}`}
                       className="text-brass hover:text-brass-bright transition-colors"

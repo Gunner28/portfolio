@@ -187,12 +187,12 @@ export default function CommandPalette() {
                 }
               >
                 <span>{a.label}</span>
-                {a.hint && <span className="font-mono text-[11px] text-brass/80">{a.hint}</span>}
+                {a.hint && <span className="text-xs text-brass/80">{a.hint}</span>}
               </button>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-4 border-t border-wood-line px-4 py-2 font-mono text-[10px] text-muted">
+        <div className="flex items-center gap-4 border-t border-wood-line px-4 py-2 text-xs text-muted">
           <span>↑↓ navigate</span>
           <span>↵ select</span>
           <span>esc close</span>

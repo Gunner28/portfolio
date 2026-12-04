@@ -78,14 +78,16 @@ export default function Home() {
               <Link
                 key={s.label}
                 href={`/projects/${s.slug}`}
-                className="group bg-background p-4 text-center hover:bg-card transition-colors"
+                className="group bg-background px-2 py-4 sm:p-4 text-center hover:bg-card transition-colors"
               >
                 <span className="block font-serif text-2xl sm:text-3xl font-bold text-brass-bright">
                   <CountUp end={s.end} decimals={s.decimals} suffix={s.suffix} />
                 </span>
-                <span className="mt-1 block text-[13px] text-muted leading-tight">{s.label}</span>
-                <span className="mt-1 block font-mono text-[10px] tracking-wider text-brass/70 group-hover:text-brass uppercase">
-                  {s.project}&nbsp;→
+                <span className="mt-1 block text-sm text-muted leading-tight">{s.label}</span>
+                <span className="mt-1 block text-xs tracking-widest text-brass/70 group-hover:text-brass uppercase">
+                  {s.project}
+                  {/* Arrow hidden on phones so the label fits one line; the whole tile is the link */}
+                  <span className="hidden sm:inline">&nbsp;→</span>
                 </span>
               </Link>
             ))}
@@ -99,13 +101,13 @@ export default function Home() {
         </Reveal>
 
         <Reveal delay={80}>
-          <h3 className="mt-12 font-mono text-xs text-brass tracking-wider mb-4">SKILLS, WITH THE PROOF</h3>
+          <h3 className="mt-12 text-xs text-brass tracking-widest mb-4">SKILLS, WITH THE PROOF</h3>
           <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
             {capabilityAreas.map((c) => (
               <div key={c.area} className="grid sm:grid-cols-[1fr_1.4fr] gap-2 sm:gap-6 py-4">
                 <div>
                   <p className="font-serif text-lg font-semibold text-foreground">{c.area}</p>
-                  <p className="mt-1 font-mono text-xs text-foreground/70 leading-relaxed">{c.tools.join(" · ")}</p>
+                  <p className="mt-1 text-xs text-foreground/70 leading-relaxed">{c.tools.join(" · ")}</p>
                 </div>
                 <div className="flex flex-wrap content-start gap-2">
                   {c.projects.map((p) => (
@@ -137,9 +139,9 @@ export default function Home() {
                   <h3 className="font-serif text-xl font-semibold text-foreground group-hover:text-brass-bright transition-colors">
                     {project.name}
                   </h3>
-                  <span className="shrink-0 font-mono text-xs text-muted">{project.year}</span>
+                  <span className="shrink-0 text-xs text-muted">{project.year}</span>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider">
+                <div className="mt-2 flex flex-wrap gap-2 text-xs uppercase tracking-widest">
                   <span className="border border-wood-line px-2 py-0.5 text-muted">
                     {project.status === "in-progress" ? "In progress" : project.status}
                   </span>
@@ -158,7 +160,7 @@ export default function Home() {
                     {project.proof.map((f) => (
                       <div key={f.label} className="bg-background px-3 py-3">
                         <span className="block font-serif text-xl sm:text-2xl font-bold text-brass-bright">{f.value}</span>
-                        <span className="mt-1 block text-[13px] text-muted leading-tight">{f.label}</span>
+                        <span className="mt-1 block text-sm text-muted leading-tight">{f.label}</span>
                       </div>
                     ))}
                   </div>
@@ -168,12 +170,12 @@ export default function Home() {
                 </p>
                 <div className="flex flex-wrap gap-2 mt-4">
                   {project.stack.map((tag) => (
-                    <span key={tag} className="font-mono text-xs text-brass">
+                    <span key={tag} className="text-xs text-brass">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <span className="mt-4 inline-block font-mono text-xs text-brass group-hover:text-brass-bright transition-colors">
+                <span className="mt-4 inline-block text-xs text-brass group-hover:text-brass-bright transition-colors">
                   Read the full entry →
                 </span>
               </Link>
@@ -183,7 +185,7 @@ export default function Home() {
         {features.archive && (
           <Link
             href="/archive"
-            className="mt-8 inline-block font-mono text-xs uppercase tracking-[0.2em] text-brass hover:text-brass-bright transition-colors"
+            className="mt-8 inline-block text-xs uppercase tracking-widest text-brass hover:text-brass-bright transition-colors"
           >
             Browse the full catalogue →
           </Link>
@@ -197,7 +199,7 @@ export default function Home() {
             <Reveal key={job.title + job.company} delay={idx * 60}>
               <div className="group relative border-l-2 border-wood-line hover:border-brass pl-6 pb-12 last:pb-0 transition-colors">
                 <span className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-panel border-2 border-wood-line group-hover:border-brass-bright transition-colors" />
-                <p className="font-mono text-xs text-muted mb-1">{job.period} · {job.location}</p>
+                <p className="text-xs text-muted mb-1">{job.period} · {job.location}</p>
                 <h3 className="font-serif text-xl font-semibold text-foreground">
                   {job.title} <span className="text-brass">@ {job.company}</span>
                 </h3>
@@ -216,19 +218,19 @@ export default function Home() {
         <Reveal delay={80}>
           <div className="mt-16 grid sm:grid-cols-2 gap-6">
             <div>
-              <h3 className="font-mono text-xs text-brass tracking-wider mb-2">EDUCATION</h3>
+              <h3 className="text-xs text-brass tracking-widest mb-2">EDUCATION</h3>
               <ul className="flex flex-col gap-3">
                 {education.map((edu) => (
                   <li key={edu.school}>
                     <p className="text-sm text-foreground">{edu.program}</p>
                     <p className="text-xs text-muted">{edu.field} — {edu.school}</p>
-                    <p className="font-mono text-xs text-muted">{edu.period}</p>
+                    <p className="text-xs text-muted">{edu.period}</p>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="font-mono text-xs text-brass tracking-wider mb-2">CERTIFICATIONS</h3>
+              <h3 className="text-xs text-brass tracking-widest mb-2">CERTIFICATIONS</h3>
               <ul className="flex flex-col gap-3">
                 {certifications.map((cert) => (
                   <li key={cert.name}>
@@ -243,13 +245,13 @@ export default function Home() {
 
         <Reveal delay={80}>
           <details className="mt-10 border-t border-wood-line pt-6">
-            <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.2em] text-brass hover:text-brass-bright transition-colors">
+            <summary className="cursor-pointer text-xs uppercase tracking-widest text-brass hover:text-brass-bright transition-colors">
               Full skills list
             </summary>
             <div className="mt-6 flex flex-col gap-6">
               {skills.map((group) => (
                 <div key={group.group}>
-                  <h3 className="font-mono text-xs text-brass tracking-wider mb-2">
+                  <h3 className="text-xs text-brass tracking-widest mb-2">
                     {group.group.toUpperCase()}
                   </h3>
                   <div className="flex flex-wrap gap-2">
@@ -284,7 +286,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <footer className="pb-16 font-mono text-xs text-muted flex flex-col gap-3">
+      <footer className="pb-16 text-xs text-muted flex flex-col gap-3">
         {/* Side pages stay reachable without taking a home-page section */}
         <nav aria-label="More pages" className="flex flex-wrap gap-x-4 gap-y-1 print:hidden">
           {extraPages.filter((p) => p.on).map((p) => (

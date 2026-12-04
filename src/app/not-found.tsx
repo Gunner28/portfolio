@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 py-24">
-      <p className="font-mono text-sm text-brass tracking-widest mb-4">404</p>
+      <p className="text-sm text-brass tracking-widest mb-4">404</p>
       <h1 className="font-serif text-4xl sm:text-5xl font-bold text-foreground">
         Lost in the stacks
       </h1>

@@ -22,7 +22,7 @@ export default function StudyClock() {
   if (!time) return null;
 
   return (
-    <span className="font-mono text-[11px] text-muted" title="The study keeps Melbourne hours">
+    <span className="text-xs text-muted tabular-nums" title="The study keeps Melbourne hours">
       MEL {time}
     </span>
   );

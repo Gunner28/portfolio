@@ -32,7 +32,7 @@ export default function Bookshelf() {
           if (shelf.length === 0) return null;
           return (
             <section key={status}>
-              <h2 className="font-mono text-xs text-brass tracking-widest uppercase mb-4">
+              <h2 className="text-xs text-brass tracking-widest uppercase mb-4">
                 {label}
               </h2>
               <div className="flex flex-col">

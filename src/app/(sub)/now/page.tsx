@@ -13,7 +13,7 @@ export default function Now() {
 
   return (
     <div>
-      <p className="font-mono text-xs text-brass tracking-widest uppercase">
+      <p className="text-xs text-brass tracking-widest uppercase">
         Updated {nowUpdated}
       </p>
       <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-foreground">

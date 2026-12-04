@@ -52,7 +52,7 @@ export default function Stats() {
         ))}
       </dl>
 
-      <p className="mt-8 font-mono text-xs text-muted">
+      <p className="mt-8 text-xs text-muted">
         Ledger last balanced {site.lastPolished}.
       </p>
     </div>

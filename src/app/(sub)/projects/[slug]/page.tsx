@@ -46,7 +46,7 @@ export default async function ProjectPage({
 
   return (
     <article>
-      <p className="font-mono text-xs text-brass tracking-widest uppercase">
+      <p className="text-xs text-brass tracking-widest uppercase">
         {project.year} · {statusLabel[project.status]}
       </p>
       <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-foreground leading-tight">
@@ -70,13 +70,13 @@ export default async function ProjectPage({
             href={project.github}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-xs text-brass hover:text-brass-bright border border-wood-line hover:border-brass px-3 py-1.5 transition-colors"
+            className="text-xs text-brass hover:text-brass-bright border border-wood-line hover:border-brass px-3 py-1.5 transition-colors"
           >
             GitHub ↗
           </a>
         )}
         {!project.github && project.repoPrivate && (
-          <span className="font-mono text-xs text-muted border border-wood-line px-3 py-1.5">
+          <span className="text-xs text-muted border border-wood-line px-3 py-1.5">
             Private repository · available on request
           </span>
         )}
@@ -85,7 +85,7 @@ export default async function ProjectPage({
             href={project.link}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-xs text-brass hover:text-brass-bright border border-wood-line hover:border-brass px-3 py-1.5 transition-colors"
+            className="text-xs text-brass hover:text-brass-bright border border-wood-line hover:border-brass px-3 py-1.5 transition-colors"
           >
             Live ↗
           </a>
@@ -95,7 +95,7 @@ export default async function ProjectPage({
             href={project.writeup}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-xs text-brass hover:text-brass-bright border border-wood-line hover:border-brass px-3 py-1.5 transition-colors"
+            className="text-xs text-brass hover:text-brass-bright border border-wood-line hover:border-brass px-3 py-1.5 transition-colors"
           >
             Write-up ↗
           </a>
@@ -132,7 +132,7 @@ export default async function ProjectPage({
 
       {project.highlights.length > 0 && (
         <Reveal delay={80}>
-          <h2 className="mt-12 font-mono text-xs text-brass tracking-widest uppercase">
+          <h2 className="mt-12 text-xs text-brass tracking-widest uppercase">
             Highlights
           </h2>
           <ul className="mt-4 flex flex-col gap-3">
@@ -149,7 +149,7 @@ export default async function ProjectPage({
       )}
 
       <Reveal delay={80}>
-        <h2 className="mt-12 font-mono text-xs text-brass tracking-widest uppercase">The full story</h2>
+        <h2 className="mt-12 text-xs text-brass tracking-widest uppercase">The full story</h2>
         <div className="mt-4 flex flex-col gap-5">
           {project.description.map((para, i) => (
             <p key={i} className="text-base leading-relaxed text-foreground/90">
@@ -176,12 +176,12 @@ export default async function ProjectPage({
           href={`/projects/${next.slug}`}
           className="group mt-16 block border border-wood-line bg-card p-6 sm:p-8 hover:border-brass transition-colors"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Next project</p>
+          <p className="text-xs uppercase tracking-widest text-muted">Next project</p>
           <p className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-foreground group-hover:text-brass-bright transition-colors">
             {next.name} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </p>
           {next.proof && (
-            <p className="mt-3 font-mono text-xs text-brass">
+            <p className="mt-3 text-xs text-brass">
               {next.proof.map((f) => `${f.value} ${f.label}`).join("  ·  ")}
             </p>
           )}
@@ -191,7 +191,7 @@ export default async function ProjectPage({
       {others.length > 0 && (
         <Reveal delay={80}>
           <div className="mt-16 border-t border-wood-line pt-8">
-            <h2 className="font-mono text-xs text-muted tracking-widest uppercase mb-4">
+            <h2 className="text-xs text-muted tracking-widest uppercase mb-4">
               More from the shelf
             </h2>
             <div className="flex flex-col gap-2">
@@ -204,7 +204,7 @@ export default async function ProjectPage({
                   <span className="text-sm text-foreground group-hover:text-brass-bright transition-colors">
                     {p.name}
                   </span>
-                  <span className="font-mono text-xs text-muted shrink-0">{p.year}</span>
+                  <span className="text-xs text-muted shrink-0">{p.year}</span>
                 </Link>
               ))}
             </div>

@@ -53,7 +53,7 @@ export default function Colophon() {
       </p>
 
       <section className="mt-10">
-        <h2 className="font-mono text-xs text-brass tracking-widest uppercase mb-4">Timber</h2>
+        <h2 className="text-xs text-brass tracking-widest uppercase mb-4">Timber</h2>
         <div className="flex flex-col">
           {stack.map((s) => (
             <div key={s.name} className="border-t border-wood-line py-3 last:border-b flex items-baseline justify-between gap-4">
@@ -65,7 +65,7 @@ export default function Colophon() {
       </section>
 
       <section className="mt-12">
-        <h2 className="font-mono text-xs text-brass tracking-widest uppercase mb-4">Type</h2>
+        <h2 className="text-xs text-brass tracking-widest uppercase mb-4">Type</h2>
         <div className="flex flex-col">
           {type.map((t) => (
             <div key={t.name} className="border-t border-wood-line py-3 last:border-b flex items-baseline justify-between gap-4">
@@ -77,7 +77,7 @@ export default function Colophon() {
       </section>
 
       <section className="mt-12">
-        <h2 className="font-mono text-xs text-brass tracking-widest uppercase mb-4">Pigment</h2>
+        <h2 className="text-xs text-brass tracking-widest uppercase mb-4">Pigment</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-wood-line border border-wood-line">
           {palette.map((c) => (
             <div key={c.token} className="bg-background p-4">
@@ -86,14 +86,14 @@ export default function Colophon() {
                 style={{ backgroundColor: c.hex }}
               />
               <p className="mt-2 text-sm font-medium text-foreground">{c.name}</p>
-              <p className="font-mono text-[10px] text-muted">{c.hex}</p>
+              <p className="text-xs text-muted">{c.hex}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="mt-12">
-        <h2 className="font-mono text-xs text-brass tracking-widest uppercase mb-4">
+        <h2 className="text-xs text-brass tracking-widest uppercase mb-4">
           Hidden machinery
         </h2>
         <ul className="flex flex-col gap-3">
@@ -108,7 +108,7 @@ export default function Colophon() {
         </ul>
       </section>
 
-      <p className="mt-12 font-mono text-xs text-muted">
+      <p className="mt-12 text-xs text-muted">
         Set in Melbourne. Last polished {site.lastPolished}.
       </p>
     </div>

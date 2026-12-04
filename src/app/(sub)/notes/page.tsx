@@ -25,7 +25,7 @@ export default function Notes() {
       <div className="mt-10 flex flex-col">
         {sorted.map((note) => (
           <article key={note.slug} className="border-t border-wood-line py-6 last:border-b">
-            <p className="font-mono text-xs text-muted">{note.date}</p>
+            <p className="text-xs text-muted">{note.date}</p>
             <h2 className="mt-1 font-serif text-xl font-semibold text-foreground">
               {note.title}
             </h2>
@@ -34,7 +34,7 @@ export default function Notes() {
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {note.tags.map((tag) => (
-                <span key={tag} className="font-mono text-xs text-brass">
+                <span key={tag} className="text-xs text-brass">
                   #{tag}
                 </span>
               ))}

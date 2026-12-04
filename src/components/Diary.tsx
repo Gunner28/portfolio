@@ -102,7 +102,7 @@ export default function Diary() {
               </svg>
             </button>
 
-            <p className="font-mono text-[11px] tracking-widest uppercase text-[#7a5c33]">
+            <p className="text-xs tracking-widest uppercase text-[#7a5c33]">
               The Journal
             </p>
             <h2 className="font-serif text-3xl font-bold mt-1 text-[#2c1f10]">
@@ -115,7 +115,7 @@ export default function Diary() {
                 <h3 className="font-serif text-lg italic text-[#4a3822]">{entry.date}</h3>
                 <div className="mt-3 flex flex-col gap-3">
                   {entry.body.map((p, i) => (
-                    <p key={i} className="text-[15px] leading-relaxed text-[#3a2a16]">
+                    <p key={i} className="text-base leading-relaxed text-[#3a2a16]">
                       {p}
                     </p>
                   ))}
