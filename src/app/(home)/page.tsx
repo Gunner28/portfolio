@@ -22,19 +22,6 @@ function SectionHeader({ title }: { title: string }) {
   );
 }
 
-// Every tile is a measured figure with a source in its project's PORTFOLIO.md Sources table.
-// No rounding: if a figure changes there, change it here.
-// Order: benchmark scores first, so the first thing read is engineering, not tooling.
-const stats = [
-  // Human Detection Pipeline: README.md results table (lines 30-31), TrackEval on MOT17 train split
-  { end: 41.99, decimals: 2, suffix: "", label: "HOTA on MOT17 (TrackEval)", project: "Human Detection", slug: "human-detection-pipeline" },
-  // RAG Research Assistant: README.md lines 98-100 (8 golden questions)
-  { end: 0.754, decimals: 3, suffix: "", label: "Retrieval MRR (8 questions)", project: "RAG Assistant", slug: "rag-research-assistant" },
-  // ReportLine: docs/13-v2-release-notes.md section 2
-  { end: 572, decimals: 0, suffix: "", label: "Python tests passing", project: "ReportLine", slug: "reportline" },
-  // ReportLine: docs/05-test-report.md lines 17-18
-  { end: 46, decimals: 0, suffix: "/46", label: "Acceptance criteria passed", project: "ReportLine", slug: "reportline" },
-];
 
 // Skill areas proven by the featured projects: a project appears under an area
 // only if its own stack lists one of the area's tools.
@@ -98,46 +85,9 @@ export default function Home() {
         </div>
         <SectionHeader title="About" />
 
-        {/* Introduction as a library catalogue card: same parchment as /card, body text at the site's normal size */}
+        {/* Introduction in the same type as project and experience text; the figures live on the project cards */}
         <Reveal>
-          <div className="parchment relative p-6 sm:p-8 shadow-xl border border-[#c2ab7f] text-[#3a2a16]">
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="font-serif text-lg font-bold text-[#7a5c33]">006.3 PUR</p>
-              <p className="text-xs uppercase tracking-widest text-[#7a5c33]">Catalogue card</p>
-            </div>
-            <p className="mt-3 font-serif text-xl font-bold text-[#2c1f10]">Purushotham, Gagan.</p>
-            <p className="text-sm text-[#4a3822]">{profile.headline} / {profile.location}, 2026.</p>
-
-            <div className="mt-5 h-px bg-[#c2ab7f]" />
-            <p className="mt-4 text-xs uppercase tracking-widest text-[#7a5c33]">Summary</p>
-            <p className="mt-1 text-sm leading-relaxed">{profile.bio}</p>
-
-            <p className="mt-5 text-xs uppercase tracking-widest text-[#7a5c33]">Contents</p>
-            <ul className="mt-1">
-              {stats.map((s) => (
-                <li key={s.label}>
-                  <Link href={`/projects/${s.slug}`} className="group flex items-baseline gap-2 py-1 text-sm hover:text-[#7a5c33]">
-                    <span>{s.label}</span>
-                    <span aria-hidden className="flex-1 border-b border-dotted border-[#a8916b] translate-y-[-3px]" />
-                    <span className="font-serif font-bold text-[#2c1f10] group-hover:text-[#7a5c33]">
-                      {s.end.toFixed(s.decimals)}{s.suffix}
-                    </span>
-                    <span className="hidden sm:block w-40 shrink-0 text-right text-xs uppercase tracking-widest text-[#7a5c33] group-hover:underline">
-                      {s.project}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-5 text-xs uppercase tracking-widest text-[#7a5c33]">Subjects</p>
-            <p className="mt-1 text-sm">
-              {capabilityAreas.map((c, n) => `${n + 1}. ${c.area}.`).join(" ")}
-            </p>
-
-            {/* Catalogue cards have a rod hole at the foot */}
-            <span aria-hidden className="absolute bottom-3 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-background/80" />
-          </div>
+          <p className="text-sm text-foreground/80 leading-relaxed">{profile.bio}</p>
         </Reveal>
 
         <Reveal delay={80}>
@@ -146,7 +96,7 @@ export default function Home() {
             {capabilityAreas.map((c) => (
               <div key={c.area} className="grid sm:grid-cols-[1fr_1.4fr] gap-2 sm:gap-6 py-4">
                 <div>
-                  <p className="font-serif text-lg font-semibold text-foreground">{c.area}</p>
+                  <h4 className="font-serif text-lg font-semibold text-foreground">{c.area}</h4>
                   <p className="mt-1 text-xs text-foreground/70 leading-relaxed">{c.tools.join(" · ")}</p>
                 </div>
                 <div className="flex flex-wrap content-start gap-2">
