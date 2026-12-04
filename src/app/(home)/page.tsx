@@ -31,10 +31,23 @@ const stats = [
   // ReportLine: docs/05-test-report.md lines 17-18
   { end: 46, suffix: "/46", label: "Acceptance criteria passed", project: "ReportLine", slug: "reportline" },
   // RAG Research Assistant: README.md lines 98-100 (8 golden questions)
-  { end: 100, suffix: "%", label: "Retrieval Hit Rate@5", project: "RAG Assistant", slug: "rag-research-assistant" },
+  { end: 100, suffix: "%", label: "Retrieval Hit Rate@5 (8 questions)", project: "RAG Assistant", slug: "rag-research-assistant" },
   // Human Detection Pipeline: README.md line 24 (MOT17 train split)
   { end: 112297, suffix: "", label: "Boxes scored on MOT17", project: "Human Detection", slug: "human-detection-pipeline" },
 ];
+
+// Skill areas proven by the featured projects: a project appears under an area
+// only if its own stack lists one of the area's tools.
+const capabilityAreas = [
+  { area: "AI agents & LLM apps", tools: ["Claude Code", "AI Agents", "RAG", "FAISS", "sentence-transformers", "Gemini API"] },
+  { area: "Computer vision", tools: ["Computer Vision", "OpenCV", "YOLOv8", "SSD MobileNet", "MOT17", "Tesseract OCR"] },
+  { area: "Measurement & evaluation", tools: ["Evaluation", "TrackEval", "Observability"] },
+  { area: "Software & data engineering", tools: ["Python", "FastAPI", "SQLite", "SQLAlchemy", "Streamlit", "TypeScript", "Vite"] },
+].map((c) => ({
+  ...c,
+  tools: c.tools.filter((t) => featuredProjects.some((p) => p.stack.includes(t))),
+  projects: featuredProjects.filter((p) => p.stack.some((t) => c.tools.includes(t))),
+}));
 
 export default function Home() {
   return (
@@ -69,6 +82,31 @@ export default function Home() {
                   {s.project}&nbsp;→
                 </span>
               </Link>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <h3 className="mt-12 font-mono text-xs text-brass tracking-wider mb-4">SKILLS, WITH THE PROOF</h3>
+          <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
+            {capabilityAreas.map((c) => (
+              <div key={c.area} className="grid sm:grid-cols-[1fr_1.4fr] gap-2 sm:gap-6 py-4">
+                <div>
+                  <p className="font-serif text-lg font-semibold text-foreground">{c.area}</p>
+                  <p className="mt-1 font-mono text-[11px] text-muted leading-relaxed">{c.tools.join(" · ")}</p>
+                </div>
+                <div className="flex flex-wrap content-start gap-2">
+                  {c.projects.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/projects/${p.slug}`}
+                      className="text-xs px-2.5 py-1 border border-wood-line text-brass hover:text-brass-bright hover:border-brass transition-colors"
+                    >
+                      {p.name.split(":")[0]} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </Reveal>
