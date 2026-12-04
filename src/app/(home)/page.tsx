@@ -22,11 +22,17 @@ function SectionHeader({ title }: { title: string }) {
   );
 }
 
+// Every tile is a measured figure with a source in its project's PORTFOLIO.md Sources table.
+// No rounding: if a figure changes there, change it here.
 const stats = [
-  { end: 89, suffix: "%", label: "CV model accuracy" },
-  { end: 75, suffix: "K", label: "Images trained on" },
-  { end: 35, suffix: "%", label: "Manual effort cut" },
-  { end: 25, suffix: "%", label: "Risk detection ↑" },
+  // ReportLine: .claude/agents/ (8 files)
+  { end: 8, suffix: "", label: "AI agents directed", project: "ReportLine", slug: "reportline" },
+  // ReportLine: docs/05-test-report.md lines 17-18
+  { end: 46, suffix: "/46", label: "Acceptance criteria passed", project: "ReportLine", slug: "reportline" },
+  // RAG Research Assistant: README.md lines 98-100 (8 golden questions)
+  { end: 100, suffix: "%", label: "Retrieval Hit Rate@5", project: "RAG Assistant", slug: "rag-research-assistant" },
+  // Human Detection Pipeline: README.md line 24 (MOT17 train split)
+  { end: 112297, suffix: "", label: "Boxes scored on MOT17", project: "Human Detection", slug: "human-detection-pipeline" },
 ];
 
 export default function Home() {
@@ -42,16 +48,23 @@ export default function Home() {
         </Reveal>
 
         <Reveal delay={80}>
-          <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-wood-line border border-wood-line">
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-wood-line border border-wood-line">
             {stats.map((s) => (
-              <div key={s.label} className="bg-background p-4 text-center">
-                <dd className="font-serif text-2xl sm:text-3xl font-bold text-brass-bright">
+              <Link
+                key={s.label}
+                href={`/projects/${s.slug}`}
+                className="group bg-background p-4 text-center hover:bg-card transition-colors"
+              >
+                <span className="block font-serif text-2xl sm:text-3xl font-bold text-brass-bright">
                   <CountUp end={s.end} suffix={s.suffix} />
-                </dd>
-                <dt className="mt-1 text-[11px] text-muted leading-tight">{s.label}</dt>
-              </div>
+                </span>
+                <span className="mt-1 block text-[11px] text-muted leading-tight">{s.label}</span>
+                <span className="mt-1 block font-mono text-[10px] tracking-wider text-brass/70 group-hover:text-brass uppercase">
+                  {s.project}&nbsp;→
+                </span>
+              </Link>
             ))}
-          </dl>
+          </div>
         </Reveal>
 
         <Reveal delay={80}>
