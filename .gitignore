@@ -43,3 +43,4 @@ _design_refs/
 
 # local-only: maps site slugs to project folders on this machine
 scripts/projects-local.json
+scripts/resume/resume.html
