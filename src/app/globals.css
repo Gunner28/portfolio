@@ -120,12 +120,15 @@ body {
    Tailwind alignment class (text-center etc.) still wins. Hyphenation keeps narrow
    phone columns from opening wide gaps between words. */
 @layer base {
-  p,
-  li {
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
-    -webkit-hyphens: auto;
+  /* Tablet width and up only: phone columns are too narrow and open wide gaps */
+  @media (min-width: 768px) {
+    p,
+    li {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
   }
 }
 
