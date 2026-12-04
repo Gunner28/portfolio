@@ -50,7 +50,7 @@ export const skills = [
 ];
 
 // Dates: Practera, La Trobe, VTU from Resume/gagan-cv.tex; Turtle Down Under (contract 25 May – 3 Aug 2026),
-// COMVIVA and ICRIS Pareeksha given by Gagan in chat, 2026-12-04.
+// COMVIVA and ICRIS Pareeksha given by Gagan in chat, 2026-12-04. COMVIVA 95% accuracy confirmed by Gagan 2026-12-05 (CV source agrees).
 export const experience = [
   {
     title: "Data Science Intern",
@@ -81,7 +81,7 @@ export const experience = [
     period: "October 2021 – October 2022",
     location: "Bengaluru, India",
     bullets: [
-      "Engineered an AI-powered semantic object detection system with CNNs and OpenCV, reaching 89% detection accuracy across test datasets and real-world image samples.",
+      "Engineered an AI-powered semantic object detection system with CNNs and OpenCV, reaching 95% detection accuracy across test datasets and real-world image samples.",
       "Improved detection performance by 11% through code and data-processing prioritisation, accelerating model inference.",
       "Aligned 3 concurrent projects across the Consumer Value Solutions Unit, reducing cross-team delays by ~18%.",
       "Compiled research data and authored 10+ analytical reports supporting model-development decisions.",
