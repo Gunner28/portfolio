@@ -11,6 +11,7 @@ import { features, site } from "@/data/site";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
 import HireButtons from "@/components/HireButtons";
+import ContactActions from "@/components/ContactActions";
 
 function SectionHeader({ title }: { title: string }) {
   return (
@@ -90,7 +91,31 @@ export default function Home() {
                   </h3>
                   <span className="shrink-0 font-mono text-xs text-muted">{project.year}</span>
                 </div>
-                <p className="mt-3 text-sm text-foreground/80 leading-relaxed">
+                <div className="mt-2 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider">
+                  <span className="border border-wood-line px-2 py-0.5 text-muted">
+                    {project.status === "in-progress" ? "In progress" : project.status}
+                  </span>
+                  {project.github && (
+                    <span className="border border-brass/50 px-2 py-0.5 text-brass">Open source</span>
+                  )}
+                  {!project.github && project.repoPrivate && (
+                    <span className="border border-wood-line px-2 py-0.5 text-muted">Private repo</span>
+                  )}
+                </div>
+                {project.proof && (
+                  <div
+                    className="mt-5 grid gap-px bg-wood-line border border-wood-line"
+                    style={{ gridTemplateColumns: `repeat(${project.proof.length}, minmax(0, 1fr))` }}
+                  >
+                    {project.proof.map((f) => (
+                      <div key={f.label} className="bg-background px-3 py-3">
+                        <span className="block font-serif text-xl sm:text-2xl font-bold text-brass-bright">{f.value}</span>
+                        <span className="mt-1 block text-[11px] text-muted leading-tight">{f.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <p className="mt-4 text-sm text-foreground/80 leading-relaxed">
                   {project.blurb}
                 </p>
                 <div className="flex flex-wrap gap-2 mt-4">
@@ -192,6 +217,21 @@ export default function Home() {
               ))}
             </div>
           </details>
+        </Reveal>
+      </section>
+
+      <section id="contact" className="scroll-mt-24">
+        <SectionHeader title="Contact" />
+        <Reveal>
+          <div className="border border-brass/60 bg-card p-8 sm:p-10">
+            <p className="font-serif text-2xl sm:text-3xl font-bold text-foreground leading-snug">
+              Hiring for AI or data work? Let’s talk.
+            </p>
+            <p className="mt-3 text-sm text-muted leading-relaxed max-w-prose">
+              {profile.availability}. The résumé has the full history; the project pages above have the evidence.
+            </p>
+            <ContactActions />
+          </div>
         </Reveal>
       </section>
 

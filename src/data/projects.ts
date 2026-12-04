@@ -10,6 +10,7 @@ export type Project = {
   description: string[]; // longform paragraphs for the detail page
   highlights: string[]; // bullet achievements for the detail page
   stack: string[];
+  proof?: { value: string; label: string }[]; // 2-3 headline figures for the home card; each must appear in highlights
   github?: string;
   repoPrivate?: boolean; // repository exists but is private: the page says so instead of linking
   link?: string; // live demo, if any
@@ -106,6 +107,7 @@ export const projects: Project[] = [
       "Redesigned the dashboard UI/UX with design tokens and automated contrast tests, choosing the visual style through a SWOT decision.",
     ],
     stack: ["Claude Code", "AI Agents", "Python", "FastAPI", "SQLite", "TypeScript", "Vite", "Tesseract OCR", "UI/UX"],
+    proof: [{ value: "46/46", label: "acceptance criteria, Chrome and Firefox" }, { value: "572", label: "Python tests passing (v2)" }, { value: "8", label: "AI agents directed" }],
     github: "",
     repoPrivate: true,
     link: "",
@@ -135,6 +137,7 @@ export const projects: Project[] = [
       "Model ID pinned to a known-stable gemini-2.0-flash with an env-var override, after a docs source was caught hallucinating both a model ID and an SDK method.",
     ],
     stack: ["Python", "RAG", "FAISS", "sentence-transformers", "Gemini API", "Evaluation"],
+    proof: [{ value: "100%", label: "Hit Rate@5 on 8 golden questions" }, { value: "0.754", label: "MRR" }, { value: "$0", label: "running cost" }],
     github: "https://github.com/Gunner28/rag-research-assistant",
     link: "",
   },
@@ -162,6 +165,7 @@ export const projects: Project[] = [
       "20 tests covering topology detection, bottleneck classification, session lifecycle, and retention.",
     ],
     stack: ["Python", "Observability", "SQLAlchemy", "Streamlit", "Apple Silicon"],
+    proof: [{ value: "4", label: "bottleneck verdicts: GPU, CPU, memory, I/O" }, { value: "20", label: "tests" }],
     github: "https://github.com/Gunner28/dev-pulse",
     link: "",
   },
@@ -218,6 +222,7 @@ export const projects: Project[] = [
       "113 tests across suppression, tracking, counting geometry, motion estimation, attribute geometry and evaluation metrics, none requiring a weights download.",
     ],
     stack: ["Computer Vision", "OpenCV", "YOLOv8", "SSD MobileNet", "MOT17", "TrackEval", "Python", "Evaluation"],
+    proof: [{ value: "41.99", label: "HOTA on MOT17 (TrackEval)" }, { value: "16.8 fps", label: "end to end on CPU" }, { value: "113", label: "tests" }],
     github: "https://github.com/Gunner28/human-detection-pipeline",
     link: "",
   },
