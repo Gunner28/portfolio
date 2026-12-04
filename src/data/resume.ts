@@ -49,10 +49,13 @@ export const skills = [
   },
 ];
 
+// Dates: Practera, La Trobe, VTU from Resume/gagan-cv.tex; Turtle Down Under (contract 25 May – 3 Aug 2026),
+// COMVIVA and ICRIS Pareeksha given by Gagan in chat, 2026-12-04.
 export const experience = [
   {
     title: "Data Science Intern",
     company: "Turtle Down Under",
+    period: "May 2026 – August 2026",
     location: "South Melbourne",
     bullets: [
       "Automated a client servicing system using AI agents and 5+ APIs, streamlining data analysis and delivering pipelines, dashboards, and stakeholder reports that cut manual effort by ~35%.",
@@ -63,6 +66,7 @@ export const experience = [
   {
     title: "Cyber Security Consultant",
     company: "Practera",
+    period: "November 2023 – January 2024",
     location: "Perth, WA",
     bullets: [
       "Assessed client security controls against ISO 27001, Essential Eight, and SOC 2, uncovering 10+ control gaps and prioritising remediation actions.",
@@ -74,6 +78,7 @@ export const experience = [
   {
     title: "Computer Vision Intern",
     company: "COMVIVA Technologies",
+    period: "October 2021 – October 2022",
     location: "Bengaluru, India",
     bullets: [
       "Engineered an AI-powered semantic object detection system with CNNs and OpenCV, reaching 89% detection accuracy across test datasets and real-world image samples.",
@@ -86,6 +91,7 @@ export const experience = [
   {
     title: "System Administrator",
     company: "ICRIS Pareeksha",
+    period: "October 2019 – September 2021",
     location: "Bengaluru, India",
     bullets: [
       "Upgraded and optimised system infrastructure across hardware, networks, and peripherals, supporting 100+ users.",
@@ -99,11 +105,13 @@ export const experience = [
 export const education = [
   {
     school: "La Trobe University",
+    period: "November 2022 – July 2024",
     program: "Master of Data Science",
     field: "Artificial Intelligence",
   },
   {
     school: "Visvesvaraya Technological University",
+    period: "August 2018 – August 2022",
     program: "Bachelor of Engineering",
     field: "Computer Science & Engineering",
   },

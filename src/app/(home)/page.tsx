@@ -197,7 +197,7 @@ export default function Home() {
             <Reveal key={job.title + job.company} delay={idx * 60}>
               <div className="group relative border-l-2 border-wood-line hover:border-brass pl-6 pb-12 last:pb-0 transition-colors">
                 <span className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-panel border-2 border-wood-line group-hover:border-brass-bright transition-colors" />
-                <p className="font-mono text-xs text-muted mb-1">{job.location}</p>
+                <p className="font-mono text-xs text-muted mb-1">{job.period} · {job.location}</p>
                 <h3 className="font-serif text-xl font-semibold text-foreground">
                   {job.title} <span className="text-brass">@ {job.company}</span>
                 </h3>
@@ -222,6 +222,7 @@ export default function Home() {
                   <li key={edu.school}>
                     <p className="text-sm text-foreground">{edu.program}</p>
                     <p className="text-xs text-muted">{edu.field} — {edu.school}</p>
+                    <p className="font-mono text-xs text-muted">{edu.period}</p>
                   </li>
                 ))}
               </ul>
