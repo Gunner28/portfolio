@@ -25,21 +25,22 @@ function SectionHeader({ title }: { title: string }) {
 
 // Every tile is a measured figure with a source in its project's PORTFOLIO.md Sources table.
 // No rounding: if a figure changes there, change it here.
+// Order: benchmark scores first, so the first thing read is engineering, not tooling.
 const stats = [
-  // ReportLine: .claude/agents/ (8 files)
-  { end: 8, suffix: "", label: "AI agents directed", project: "ReportLine", slug: "reportline" },
-  // ReportLine: docs/05-test-report.md lines 17-18
-  { end: 46, suffix: "/46", label: "Acceptance criteria passed", project: "ReportLine", slug: "reportline" },
+  // Human Detection Pipeline: README.md results table (lines 30-31), TrackEval on MOT17 train split
+  { end: 41.99, decimals: 2, suffix: "", label: "HOTA on MOT17 (TrackEval)", project: "Human Detection", slug: "human-detection-pipeline" },
   // RAG Research Assistant: README.md lines 98-100 (8 golden questions)
-  { end: 100, suffix: "%", label: "Retrieval Hit Rate@5 (8 questions)", project: "RAG Assistant", slug: "rag-research-assistant" },
-  // Human Detection Pipeline: README.md line 24 (MOT17 train split)
-  { end: 112297, suffix: "", label: "Boxes scored on MOT17", project: "Human Detection", slug: "human-detection-pipeline" },
+  { end: 0.754, decimals: 3, suffix: "", label: "Retrieval MRR (8 questions)", project: "RAG Assistant", slug: "rag-research-assistant" },
+  // ReportLine: docs/13-v2-release-notes.md section 2
+  { end: 572, decimals: 0, suffix: "", label: "Python tests passing", project: "ReportLine", slug: "reportline" },
+  // ReportLine: docs/05-test-report.md lines 17-18
+  { end: 46, decimals: 0, suffix: "/46", label: "Acceptance criteria passed", project: "ReportLine", slug: "reportline" },
 ];
 
 // Skill areas proven by the featured projects: a project appears under an area
 // only if its own stack lists one of the area's tools.
 const capabilityAreas = [
-  { area: "AI agents & LLM apps", tools: ["Claude Code", "AI Agents", "RAG", "FAISS", "sentence-transformers", "Gemini API"] },
+  { area: "AI agents & LLM apps", tools: ["Claude Code", "RAG", "FAISS", "sentence-transformers", "Gemini API"] },
   { area: "Computer vision", tools: ["Computer Vision", "OpenCV", "YOLOv8", "SSD MobileNet", "MOT17", "Tesseract OCR"] },
   { area: "Measurement & evaluation", tools: ["Evaluation", "TrackEval", "Observability"] },
   { area: "Software & data engineering", tools: ["Python", "FastAPI", "SQLite", "SQLAlchemy", "Streamlit", "TypeScript", "Vite"] },
@@ -48,6 +49,16 @@ const capabilityAreas = [
   tools: c.tools.filter((t) => featuredProjects.some((p) => p.stack.includes(t))),
   projects: featuredProjects.filter((p) => p.stack.some((t) => c.tools.includes(t))),
 }));
+
+const extraPages = [
+  { href: "/now", label: "Now", on: features.now },
+  { href: "/notes", label: "Notes", on: features.notes },
+  { href: "/bookshelf", label: "Bookshelf", on: features.bookshelf },
+  { href: "/uses", label: "Uses", on: features.uses },
+  { href: "/stats", label: "Stats", on: features.stats },
+  { href: "/colophon", label: "Colophon", on: features.colophon },
+  { href: "/card", label: "Library card", on: features.card },
+];
 
 export default function Home() {
   return (
@@ -70,9 +81,9 @@ export default function Home() {
                 className="group bg-background p-4 text-center hover:bg-card transition-colors"
               >
                 <span className="block font-serif text-2xl sm:text-3xl font-bold text-brass-bright">
-                  <CountUp end={s.end} suffix={s.suffix} />
+                  <CountUp end={s.end} decimals={s.decimals} suffix={s.suffix} />
                 </span>
-                <span className="mt-1 block text-[11px] text-muted leading-tight">{s.label}</span>
+                <span className="mt-1 block text-[13px] text-muted leading-tight">{s.label}</span>
                 <span className="mt-1 block font-mono text-[10px] tracking-wider text-brass/70 group-hover:text-brass uppercase">
                   {s.project}&nbsp;→
                 </span>
@@ -94,7 +105,7 @@ export default function Home() {
               <div key={c.area} className="grid sm:grid-cols-[1fr_1.4fr] gap-2 sm:gap-6 py-4">
                 <div>
                   <p className="font-serif text-lg font-semibold text-foreground">{c.area}</p>
-                  <p className="mt-1 font-mono text-[11px] text-muted leading-relaxed">{c.tools.join(" · ")}</p>
+                  <p className="mt-1 font-mono text-xs text-foreground/70 leading-relaxed">{c.tools.join(" · ")}</p>
                 </div>
                 <div className="flex flex-wrap content-start gap-2">
                   {c.projects.map((p) => (
@@ -147,7 +158,7 @@ export default function Home() {
                     {project.proof.map((f) => (
                       <div key={f.label} className="bg-background px-3 py-3">
                         <span className="block font-serif text-xl sm:text-2xl font-bold text-brass-bright">{f.value}</span>
-                        <span className="mt-1 block text-[11px] text-muted leading-tight">{f.label}</span>
+                        <span className="mt-1 block text-[13px] text-muted leading-tight">{f.label}</span>
                       </div>
                     ))}
                   </div>
@@ -272,87 +283,19 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {(features.now || features.bookshelf || features.notes) && (
-        <section className="scroll-mt-24 print:hidden">
-          <SectionHeader title="Elsewhere in the study" />
-          <div className="grid sm:grid-cols-2 gap-px bg-wood-line border border-wood-line">
-            {features.now && (
-              <Link href="/now" className="group bg-background p-6 hover:bg-card transition-colors">
-                <h3 className="font-serif text-lg font-semibold text-foreground group-hover:text-brass-bright transition-colors">
-                  On the desk, now
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  What&apos;s actually being worked on at the moment.
-                </p>
-              </Link>
-            )}
-            {features.bookshelf && (
-              <Link href="/bookshelf" className="group bg-background p-6 hover:bg-card transition-colors">
-                <h3 className="font-serif text-lg font-semibold text-foreground group-hover:text-brass-bright transition-colors">
-                  The bookshelf
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  Currently open, finished, and queued — with margin notes.
-                </p>
-              </Link>
-            )}
-            {features.notes && (
-              <Link href="/notes" className="group bg-background p-6 hover:bg-card transition-colors">
-                <h3 className="font-serif text-lg font-semibold text-foreground group-hover:text-brass-bright transition-colors">
-                  Field notes
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  Writing from the study.
-                </p>
-              </Link>
-            )}
-            {features.uses && (
-              <Link href="/uses" className="group bg-background p-6 hover:bg-card transition-colors">
-                <h3 className="font-serif text-lg font-semibold text-foreground group-hover:text-brass-bright transition-colors">
-                  The toolkit
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  Hardware, software, and the daily instruments.
-                </p>
-              </Link>
-            )}
-            {features.stats && (
-              <Link href="/stats" className="group bg-background p-6 hover:bg-card transition-colors">
-                <h3 className="font-serif text-lg font-semibold text-foreground group-hover:text-brass-bright transition-colors">
-                  The ledger
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  The study, counted — live from its own records.
-                </p>
-              </Link>
-            )}
-            {features.colophon && (
-              <Link href="/colophon" className="group bg-background p-6 hover:bg-card transition-colors">
-                <h3 className="font-serif text-lg font-semibold text-foreground group-hover:text-brass-bright transition-colors">
-                  Colophon
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  Timber, type, pigment — how this place was built.
-                </p>
-              </Link>
-            )}
-            {features.card && (
-              <Link href="/card" className="group bg-background p-6 hover:bg-card transition-colors">
-                <h3 className="font-serif text-lg font-semibold text-foreground group-hover:text-brass-bright transition-colors">
-                  Library card
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  The reader&apos;s record — member since MMXXVI.
-                </p>
-              </Link>
-            )}
-          </div>
-        </section>
-      )}
-
-      <footer className="pb-16 font-mono text-xs text-muted">
-        Designed &amp; built by {profile.name} · Last polished {site.lastPolished} · Press{" "}
-        <kbd className="px-1.5 py-0.5 border border-wood-line text-brass">⌘K</kbd> for commands
+      <footer className="pb-16 font-mono text-xs text-muted flex flex-col gap-3">
+        {/* Side pages stay reachable without taking a home-page section */}
+        <nav aria-label="More pages" className="flex flex-wrap gap-x-4 gap-y-1 print:hidden">
+          {extraPages.filter((p) => p.on).map((p) => (
+            <Link key={p.href} href={p.href} className="text-brass hover:text-brass-bright transition-colors">
+              {p.label}
+            </Link>
+          ))}
+        </nav>
+        <p>
+          Designed &amp; built by {profile.name} · Last polished {site.lastPolished} · Press{" "}
+          <kbd className="px-1.5 py-0.5 border border-wood-line text-brass">⌘K</kbd> for commands
+        </p>
       </footer>
     </div>
   );

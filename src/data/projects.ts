@@ -15,6 +15,7 @@ export type Project = {
   repoPrivate?: boolean; // repository exists but is private: the page says so instead of linking
   link?: string; // live demo, if any
   writeup?: string; // external article/report, if any
+  image?: { src: string; alt: string; width: number; height: number }; // screenshot in public/projects/, shown on the project page
 };
 
 /*
@@ -86,7 +87,7 @@ export const projects: Project[] = [
   // Repository github.com/Gunner28/reportline is private by choice (decided 2026-12-03): no link, page says "Private repository".
   {
     slug: "reportline",
-    name: "ReportLine: AI-Agent Team, Full SDLC",
+    name: "ReportLine: Lab Results on One Timeline, Built by an 8-Agent AI Team",
     year: "2026",
     status: "in-progress",
     featured: true,
@@ -106,7 +107,7 @@ export const projects: Project[] = [
       "Caught a safety risk through clinical review: a misprinted 19O could read as 190, so unreadable values are marked 'needs review' with a reason, never guessed.",
       "Redesigned the dashboard UI/UX with design tokens and automated contrast tests, choosing the visual style through a SWOT decision.",
     ],
-    stack: ["Claude Code", "AI Agents", "Python", "FastAPI", "SQLite", "TypeScript", "Vite", "Tesseract OCR", "UI/UX"],
+    stack: ["Claude Code", "Python", "FastAPI", "SQLite", "TypeScript", "Vite", "Tesseract OCR"],
     proof: [{ value: "46/46", label: "acceptance criteria, Chrome and Firefox" }, { value: "572", label: "Python tests passing (v2)" }, { value: "8", label: "AI agents directed" }],
     github: "",
     repoPrivate: true,

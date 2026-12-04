@@ -3,12 +3,10 @@ import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Spotlight from "@/components/Spotlight";
-import Diary from "@/components/Diary";
 import ScrollProgress from "@/components/ScrollProgress";
-import CommandPalette from "@/components/CommandPalette";
 import BackToTop from "@/components/BackToTop";
 import Toaster from "@/components/Toaster";
-import SecretWords from "@/components/SecretWords";
+import LazyExtras from "@/components/LazyExtras";
 import { profile } from "@/data/resume";
 import { site } from "@/data/site";
 
@@ -39,9 +37,6 @@ export const metadata: Metadata = {
     siteName: profile.name,
     images: ["/og.png"],
     type: "website",
-  },
-  icons: {
-    icon: "/favicon.ico",
   },
   alternates: {
     canonical: "/",
@@ -89,20 +84,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <noscript>
-          {/* Reveal-animated content stays visible without JS */}
-          <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
-        </noscript>
       </head>
       <body className="min-h-full bg-background text-foreground">
         <ScrollProgress />
         <Spotlight />
         {children}
-        <CommandPalette />
+        <LazyExtras />
         <BackToTop />
-        <Diary />
         <Toaster />
-        <SecretWords />
         <Analytics />
       </body>
     </html>

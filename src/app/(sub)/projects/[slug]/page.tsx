@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { projects, getProject, type ProjectStatus } from "@/data/projects";
 import Reveal from "@/components/Reveal";
@@ -56,7 +57,7 @@ export default async function ProjectPage({
         {project.stack.map((tag) => (
           <span
             key={tag}
-            className="text-xs px-2.5 py-1 border border-wood-line bg-card text-muted"
+            className="text-xs px-2.5 py-1 border border-wood-line bg-card text-foreground/75"
           >
             {tag}
           </span>
@@ -113,6 +114,17 @@ export default async function ProjectPage({
             </div>
           ))}
         </div>
+      )}
+
+      {project.image && (
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          className="mt-8 w-full h-auto border border-wood-line"
+          loading="eager"
+        />
       )}
 
       <div className="mt-10 h-px bg-wood-line" />

@@ -138,25 +138,22 @@ body {
   outline-offset: 3px;
 }
 
-/* Scroll-reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: opacity, transform;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Page transition — soft candle-lit fade on every route change */
-@keyframes pageFade {
-  from { opacity: 0; transform: translateY(8px); }
+/* Scroll-reveal: CSS scroll timeline, so text is visible in the server HTML
+   (no JS, no blank page before hydration). Content already on screen at load
+   sits past the animation range and shows at full opacity. Browsers without
+   view timelines simply show everything. */
+@keyframes revealIn {
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
-.page-fade {
-  animation: pageFade 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: revealIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
 }
 
 /* Print / Save as PDF — ink on paper. Colours come from the theme
@@ -178,8 +175,7 @@ body {
     background: #ffffff !important;
   }
   /* Content that fades in on scroll would otherwise print blank */
-  .reveal,
-  .page-fade {
+  .reveal {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
@@ -229,13 +225,7 @@ body {
   .ember-pulse,
   .modal-in,
   .fade-in,
-  .toast-in,
-  .page-fade {
+  .toast-in {
     animation: none;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
