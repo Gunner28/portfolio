@@ -10,7 +10,6 @@ import { featuredProjects } from "@/data/projects";
 import { features, site } from "@/data/site";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
-import HireButtons from "@/components/HireButtons";
 import ContactActions from "@/components/ContactActions";
 
 function SectionHeader({ title }: { title: string }) {
@@ -41,11 +40,10 @@ export default function Home() {
   return (
     <div className="w-full py-16 lg:py-24 flex flex-col gap-28">
       <section id="about" className="scroll-mt-24">
-        {/* Phone has no sidebar: give it the same headline and actions */}
+        {/* Phone has no sidebar: give it the same headline */}
         <div className="lg:hidden mb-16">
-          <p className="font-serif text-2xl text-brass-bright">{profile.headline}</p>
+          <p className="text-xl font-medium tracking-tight text-foreground/90">{profile.headline}</p>
           <p className="mt-3 text-base text-muted leading-relaxed">{profile.pitch}</p>
-          <HireButtons />
         </div>
         <SectionHeader title="About" />
 
@@ -228,7 +226,7 @@ export default function Home() {
               Hiring for AI or data work? Let’s talk.
             </p>
             <p className="mt-3 text-sm text-muted leading-relaxed max-w-prose">
-              {profile.availability}. The résumé has the full history; the project pages above have the evidence.
+              The résumé has the full history; the project pages above have the evidence.
             </p>
             <ContactActions />
           </div>

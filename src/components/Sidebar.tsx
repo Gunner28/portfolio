@@ -6,7 +6,6 @@ import ThemeToggle from "@/components/ThemeToggle";
 import Ambient from "@/components/Ambient";
 import StudyClock from "@/components/StudyClock";
 import { UI_EVENTS } from "@/lib/ui";
-import HireButtons from "@/components/HireButtons";
 
 const sections = [
   { id: "about", label: "About" },
@@ -109,9 +108,8 @@ export default function Sidebar() {
           <h1 className="font-serif text-4xl font-bold text-foreground leading-tight">
             {profile.name}
           </h1>
-          <p className="mt-3 font-serif text-xl text-brass-bright">{profile.headline}</p>
+          <p className="mt-3 text-lg font-medium tracking-tight text-foreground/90">{profile.headline}</p>
           <p className="mt-4 text-base text-muted leading-relaxed max-w-sm">{profile.pitch}</p>
-          <HireButtons />
         </div>
 
         <nav className="mt-10">
