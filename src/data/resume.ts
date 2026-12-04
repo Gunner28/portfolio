@@ -56,35 +56,37 @@ export const experience = [
   {
     title: "Data Science Intern",
     company: "Turtle Down Under",
+    // ~% figures removed 2026-12-05: no measurement in the internship archive (Gagan agreed)
     period: "May 2026 – August 2026",
     location: "South Melbourne",
     bullets: [
-      "Automated a client servicing system using AI agents and 5+ APIs, streamlining data analysis and delivering pipelines, dashboards, and stakeholder reports that cut manual effort by ~35%.",
-      "Collaborated with external consultants to design system architectures, workflow diagrams, and project timelines, improving customer experience planning and reducing delivery bottlenecks by ~20%.",
-      "Improved service readiness and response time by ~25% by aligning data workflows, reporting outputs, and automation across multiple client-facing processes.",
+      "Automated a client servicing system using AI agents and 5+ APIs, delivering pipelines, dashboards, and stakeholder reports.",
+      "Collaborated with external consultants to design system architectures, workflow diagrams, and project timelines for customer experience planning.",
+      "Aligned data workflows, reporting outputs, and automation across multiple client-facing processes.",
     ],
   },
   {
     title: "Cyber Security Consultant",
     company: "Practera",
+    // ~% figures removed 2026-12-05: nothing in the Practera folder measures them (Gagan agreed)
     period: "November 2023 – January 2024",
     location: "Perth, WA",
     bullets: [
       "Assessed client security controls against ISO 27001, Essential Eight, and SOC 2, uncovering 10+ control gaps and prioritising remediation actions.",
       "Executed vulnerability assessments and penetration testing across 8+ environments, identifying critical weaknesses and reducing high-risk exposure.",
-      "Collaborated with cross-functional teams to establish security measures, improving incident preparedness across client-facing operations by ~30%.",
-      "Spearheaded AI-powered cybersecurity strategies that increased risk detection coverage by ~25%.",
+      "Collaborated with cross-functional teams to establish security measures across client-facing operations.",
     ],
   },
   {
     title: "Computer Vision Intern",
     company: "COMVIVA Technologies",
+    // ~% figure removed 2026-12-05: no record measures it (Gagan agreed)
     period: "October 2021 – October 2022",
     location: "Bengaluru, India",
     bullets: [
       "Engineered an AI-powered semantic object detection system with CNNs and OpenCV, reaching 95% detection accuracy across test datasets and real-world image samples.",
       "Improved detection performance by 11% through code and data-processing prioritisation, accelerating model inference.",
-      "Aligned 3 concurrent projects across the Consumer Value Solutions Unit, reducing cross-team delays by ~18%.",
+      "Aligned 3 concurrent projects across the Consumer Value Solutions Unit.",
       "Compiled research data and authored 10+ analytical reports supporting model-development decisions.",
       "Presented findings to senior leadership through 5+ technical briefings, guiding model prioritisation.",
     ],
@@ -92,13 +94,14 @@ export const experience = [
   {
     title: "System Administrator",
     company: "ICRIS Pareeksha",
+    // ~% figures removed 2026-12-05: no record measures them (Gagan agreed)
     period: "October 2019 – September 2021",
     location: "Bengaluru, India",
     bullets: [
       "Upgraded and optimised system infrastructure across hardware, networks, and peripherals, supporting 100+ users.",
-      "Resolved technical issues across Windows, Linux, LAN, and WAN environments, increasing system uptime by ~20%.",
-      "Streamlined support workflows, reducing average resolution time by ~30%.",
-      "Integrated network peripherals, optimising workflow efficiency by ~15%.",
+      "Resolved technical issues across Windows, Linux, LAN, and WAN environments.",
+      "Streamlined support workflows to shorten resolution times.",
+      "Integrated network peripherals across the office network.",
     ],
   },
 ];
