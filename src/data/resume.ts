@@ -1,6 +1,10 @@
 export const profile = {
   name: "Gagan Purushotham",
-  roles: ["Data Analyst", "Data Scientist", "Computer Vision Engineer", "AI Engineer"],
+  headline: "Data Scientist & AI Engineer",
+  // Pitch names only work shown on this site; each project page carries its sources.
+  pitch: "I build AI systems and measure them: an eight-agent software team, a retrieval assistant that cites its sources, a person tracker scored on a public benchmark.",
+  // From src/data/now.ts: the roles being looked for.
+  availability: "Open to roles in Melbourne and remote",
   location: "Melbourne, Australia",
   email: "gaganutham.28@gmail.com",
   linkedin: "https://www.linkedin.com/in/gagan-purushotham-5a6478218/",

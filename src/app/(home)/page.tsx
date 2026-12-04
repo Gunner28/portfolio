@@ -10,6 +10,7 @@ import { featuredProjects } from "@/data/projects";
 import { features, site } from "@/data/site";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
+import HireButtons from "@/components/HireButtons";
 
 function SectionHeader({ title }: { title: string }) {
   return (
@@ -39,6 +40,12 @@ export default function Home() {
   return (
     <div className="w-full py-16 lg:py-24 flex flex-col gap-28">
       <section id="about" className="scroll-mt-24">
+        {/* Phone has no sidebar: give it the same headline and actions */}
+        <div className="lg:hidden mb-16">
+          <p className="font-serif text-2xl text-brass-bright">{profile.headline}</p>
+          <p className="mt-3 text-base text-muted leading-relaxed">{profile.pitch}</p>
+          <HireButtons />
+        </div>
         <SectionHeader title="About" />
 
         <Reveal>
@@ -66,79 +73,6 @@ export default function Home() {
             ))}
           </div>
         </Reveal>
-
-        <Reveal delay={80}>
-          <div className="mt-10 flex flex-col gap-6">
-            {skills.map((group) => (
-              <div key={group.group}>
-                <h3 className="font-mono text-xs text-brass tracking-wider mb-2">
-                  {group.group.toUpperCase()}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="text-xs px-2.5 py-1 border border-wood-line bg-card text-muted"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={80}>
-          <div className="mt-10 grid sm:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-mono text-xs text-brass tracking-wider mb-2">EDUCATION</h3>
-              <ul className="flex flex-col gap-3">
-                {education.map((edu) => (
-                  <li key={edu.school}>
-                    <p className="text-sm text-foreground">{edu.program}</p>
-                    <p className="text-xs text-muted">{edu.field} — {edu.school}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-mono text-xs text-brass tracking-wider mb-2">CERTIFICATIONS</h3>
-              <ul className="flex flex-col gap-3">
-                {certifications.map((cert) => (
-                  <li key={cert.name}>
-                    <p className="text-sm text-foreground">{cert.name}</p>
-                    <p className="text-xs text-muted">{cert.issuer}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      <section id="experience" className="scroll-mt-24">
-        <SectionHeader title="Experience" />
-        <div className="flex flex-col">
-          {experience.map((job, idx) => (
-            <Reveal key={job.title + job.company} delay={idx * 60}>
-              <div className="group relative border-l-2 border-wood-line hover:border-brass pl-6 pb-12 last:pb-0 transition-colors">
-                <span className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-panel border-2 border-wood-line group-hover:border-brass-bright transition-colors" />
-                <p className="font-mono text-xs text-muted mb-1">{job.location}</p>
-                <h3 className="font-serif text-xl font-semibold text-foreground">
-                  {job.title} <span className="text-brass">@ {job.company}</span>
-                </h3>
-                <ul className="mt-3 flex flex-col gap-2">
-                  {job.bullets.map((bullet, i) => (
-                    <li key={i} className="text-sm text-foreground/80 leading-relaxed pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-muted">
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       <section id="projects" className="scroll-mt-24 pb-8">
@@ -181,6 +115,84 @@ export default function Home() {
             Browse the full catalogue →
           </Link>
         )}
+      </section>
+
+      <section id="experience" className="scroll-mt-24">
+        <SectionHeader title="Experience" />
+        <div className="flex flex-col">
+          {experience.map((job, idx) => (
+            <Reveal key={job.title + job.company} delay={idx * 60}>
+              <div className="group relative border-l-2 border-wood-line hover:border-brass pl-6 pb-12 last:pb-0 transition-colors">
+                <span className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-panel border-2 border-wood-line group-hover:border-brass-bright transition-colors" />
+                <p className="font-mono text-xs text-muted mb-1">{job.location}</p>
+                <h3 className="font-serif text-xl font-semibold text-foreground">
+                  {job.title} <span className="text-brass">@ {job.company}</span>
+                </h3>
+                <ul className="mt-3 flex flex-col gap-2">
+                  {job.bullets.map((bullet, i) => (
+                    <li key={i} className="text-sm text-foreground/80 leading-relaxed pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-muted">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={80}>
+          <div className="mt-16 grid sm:grid-cols-2 gap-6">
+            <div>
+              <h3 className="font-mono text-xs text-brass tracking-wider mb-2">EDUCATION</h3>
+              <ul className="flex flex-col gap-3">
+                {education.map((edu) => (
+                  <li key={edu.school}>
+                    <p className="text-sm text-foreground">{edu.program}</p>
+                    <p className="text-xs text-muted">{edu.field} — {edu.school}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-mono text-xs text-brass tracking-wider mb-2">CERTIFICATIONS</h3>
+              <ul className="flex flex-col gap-3">
+                {certifications.map((cert) => (
+                  <li key={cert.name}>
+                    <p className="text-sm text-foreground">{cert.name}</p>
+                    <p className="text-xs text-muted">{cert.issuer}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <details className="mt-10 border-t border-wood-line pt-6">
+            <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.2em] text-brass hover:text-brass-bright transition-colors">
+              Full skills list
+            </summary>
+            <div className="mt-6 flex flex-col gap-6">
+              {skills.map((group) => (
+                <div key={group.group}>
+                  <h3 className="font-mono text-xs text-brass tracking-wider mb-2">
+                    {group.group.toUpperCase()}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="text-xs px-2.5 py-1 border border-wood-line bg-card text-muted"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </details>
+        </Reveal>
       </section>
 
       {(features.now || features.bookshelf || features.notes) && (
