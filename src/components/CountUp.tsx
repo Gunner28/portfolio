@@ -50,9 +50,17 @@ export default function CountUp({
 
   return (
     <span ref={ref}>
-      {prefix}
-      {value.toLocaleString()}
-      {suffix}
+      {/* Paper and PDFs get the final figure; the count-up never runs there */}
+      <span className="print:hidden">
+        {prefix}
+        {value.toLocaleString()}
+        {suffix}
+      </span>
+      <span className="hidden print:inline">
+        {prefix}
+        {end.toLocaleString()}
+        {suffix}
+      </span>
     </span>
   );
 }

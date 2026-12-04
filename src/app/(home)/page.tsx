@@ -60,14 +60,9 @@ export default function Home() {
         </div>
         <SectionHeader title="About" />
 
-        <Reveal>
-          <p className="text-base sm:text-lg leading-relaxed text-foreground/90">
-            {profile.bio}
-          </p>
-        </Reveal>
 
         <Reveal delay={80}>
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-wood-line border border-wood-line">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-wood-line border border-wood-line">
             {stats.map((s) => (
               <Link
                 key={s.label}
@@ -84,6 +79,12 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </Reveal>
+
+        <Reveal>
+          <p className="mt-10 text-base sm:text-lg leading-relaxed text-foreground/90">
+            {profile.bio}
+          </p>
         </Reveal>
 
         <Reveal delay={80}>
@@ -272,7 +273,7 @@ export default function Home() {
       </section>
 
       {(features.now || features.bookshelf || features.notes) && (
-        <section className="scroll-mt-24">
+        <section className="scroll-mt-24 print:hidden">
           <SectionHeader title="Elsewhere in the study" />
           <div className="grid sm:grid-cols-2 gap-px bg-wood-line border border-wood-line">
             {features.now && (

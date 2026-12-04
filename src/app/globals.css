@@ -137,18 +137,59 @@ body {
   animation: pageFade 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Print — clean paper output of the study */
+/* Print / Save as PDF — ink on paper. Colours come from the theme
+   variables, so swapping them recolours every Tailwind class at once. */
 @media print {
+  :root,
+  :root[data-theme="light"] {
+    --background: #ffffff;
+    --panel: #ffffff;
+    --card: #ffffff;
+    --wood-line: #d6d0c4;
+    --foreground: #1c1712;
+    --muted: #55493c;
+    --brass: #7a5414;
+    --brass-bright: #7a5414;
+  }
+  html,
   body {
     background: #ffffff !important;
-    color: #1c1c1c !important;
   }
+  /* Content that fades in on scroll would otherwise print blank */
+  .reveal,
+  .page-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  /* Folded lists print open */
+  details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  /* External links: print the address so paper keeps them */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9px;
+    font-family: var(--font-mono), monospace;
+    color: var(--muted);
+    word-break: break-all;
+  }
+  /* Controls that do nothing on paper */
   .spotlight,
   .toast-in,
+  header button,
   [aria-label="Back to top"],
   [aria-label="Open the hidden journal"],
   [aria-label="Open command palette"] {
     display: none !important;
+  }
+  section,
+  article > div {
+    break-inside: auto;
+  }
+  a[href^="/projects/"] {
+    break-inside: avoid;
   }
 }
 

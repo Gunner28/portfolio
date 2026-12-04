@@ -16,6 +16,8 @@ export default function ContactActions() {
   const link = "font-mono text-xs uppercase tracking-[0.15em] text-brass hover:text-brass-bright border border-brass/60 hover:border-brass-bright px-4 py-2.5 transition-colors";
   return (
     <div className="mt-6 flex flex-wrap gap-3">
+      {/* Buttons mean nothing on paper: print the address itself */}
+      <p className="hidden print:block w-full font-mono text-sm text-foreground">{profile.email}</p>
       <button
         type="button"
         onClick={copy}

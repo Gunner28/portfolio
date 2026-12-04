@@ -82,7 +82,7 @@ export default function Sidebar() {
         <div className="flex items-center gap-3 min-[400px]:gap-4">
           <a
             href="#contact"
-            className="font-mono text-xs uppercase tracking-[0.1em] bg-brass text-background hover:bg-brass-bright px-2.5 py-1.5 transition-colors"
+            className="print:hidden font-mono text-xs uppercase tracking-[0.1em] bg-brass text-background hover:bg-brass-bright px-2.5 py-1.5 transition-colors"
           >
             Contact
           </a>
