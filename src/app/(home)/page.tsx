@@ -9,7 +9,6 @@ import {
 import { featuredProjects } from "@/data/projects";
 import { features, site } from "@/data/site";
 import Reveal from "@/components/Reveal";
-import CountUp from "@/components/CountUp";
 import ContactActions from "@/components/ContactActions";
 
 function SectionHeader({ title }: { title: string }) {
@@ -86,30 +85,45 @@ export default function Home() {
         </div>
         <SectionHeader title="About" />
 
-        {/* Introduction leads: who, then the proof */}
+        {/* Introduction as a library catalogue card: same parchment as /card, body text at the site's normal size */}
         <Reveal>
-          <p className="text-lg sm:text-xl leading-relaxed text-foreground/90">
-            {profile.bio}
-          </p>
-        </Reveal>
+          <div className="parchment relative p-6 sm:p-8 shadow-xl border border-[#c2ab7f] text-[#3a2a16]">
+            <div className="flex items-baseline justify-between gap-4">
+              <p className="font-serif text-lg font-bold text-[#7a5c33]">006.3 PUR</p>
+              <p className="text-xs uppercase tracking-widest text-[#7a5c33]">Catalogue card</p>
+            </div>
+            <p className="mt-3 font-serif text-xl font-bold text-[#2c1f10]">Purushotham, Gagan.</p>
+            <p className="text-sm text-[#4a3822]">{profile.headline} / {profile.location}, 2026.</p>
 
-        <Reveal delay={80}>
-          <div className="mt-10 grid grid-cols-2 gap-px bg-wood-line border border-wood-line">
-            {stats.map((s) => (
-              <Link
-                key={s.label}
-                href={`/projects/${s.slug}`}
-                className="group bg-background px-4 py-5 sm:px-6 sm:py-6 hover:bg-card transition-colors"
-              >
-                <span className="block font-serif text-3xl sm:text-4xl font-bold text-brass-bright">
-                  <CountUp end={s.end} decimals={s.decimals} suffix={s.suffix} />
-                </span>
-                <span className="mt-2 block text-sm text-foreground/80 leading-snug">{s.label}</span>
-                <span className="mt-2 block text-xs tracking-widest text-brass/70 group-hover:text-brass uppercase">
-                  {s.project} →
-                </span>
-              </Link>
-            ))}
+            <div className="mt-5 h-px bg-[#c2ab7f]" />
+            <p className="mt-4 text-xs uppercase tracking-widest text-[#7a5c33]">Summary</p>
+            <p className="mt-1 text-sm leading-relaxed">{profile.bio}</p>
+
+            <p className="mt-5 text-xs uppercase tracking-widest text-[#7a5c33]">Contents</p>
+            <ul className="mt-1">
+              {stats.map((s) => (
+                <li key={s.label}>
+                  <Link href={`/projects/${s.slug}`} className="group flex items-baseline gap-2 py-1 text-sm hover:text-[#7a5c33]">
+                    <span>{s.label}</span>
+                    <span aria-hidden className="flex-1 border-b border-dotted border-[#a8916b] translate-y-[-3px]" />
+                    <span className="font-serif font-bold text-[#2c1f10] group-hover:text-[#7a5c33]">
+                      {s.end.toFixed(s.decimals)}{s.suffix}
+                    </span>
+                    <span className="hidden sm:block w-40 shrink-0 text-right text-xs uppercase tracking-widest text-[#7a5c33] group-hover:underline">
+                      {s.project}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-5 text-xs uppercase tracking-widest text-[#7a5c33]">Subjects</p>
+            <p className="mt-1 text-sm">
+              {capabilityAreas.map((c, n) => `${n + 1}. ${c.area}.`).join(" ")}
+            </p>
+
+            {/* Catalogue cards have a rod hole at the foot */}
+            <span aria-hidden className="absolute bottom-3 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-background/80" />
           </div>
         </Reveal>
 
