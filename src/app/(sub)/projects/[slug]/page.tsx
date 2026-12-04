@@ -117,15 +117,6 @@ export default async function ProjectPage({
 
       <div className="mt-10 h-px bg-wood-line" />
 
-      <Reveal>
-        <div className="mt-10 flex flex-col gap-5">
-          {project.description.map((para, i) => (
-            <p key={i} className="text-base leading-relaxed text-foreground/90">
-              {para}
-            </p>
-          ))}
-        </div>
-      </Reveal>
 
       {project.highlights.length > 0 && (
         <Reveal delay={80}>
@@ -144,6 +135,17 @@ export default async function ProjectPage({
           </ul>
         </Reveal>
       )}
+
+      <Reveal delay={80}>
+        <h2 className="mt-12 font-mono text-xs text-brass tracking-widest uppercase">The full story</h2>
+        <div className="mt-4 flex flex-col gap-5">
+          {project.description.map((para, i) => (
+            <p key={i} className="text-base leading-relaxed text-foreground/90">
+              {para}
+            </p>
+          ))}
+        </div>
+      </Reveal>
 
       <Reveal delay={80}>
         <div className="mt-16 border border-brass/60 bg-card p-6 sm:p-8">
