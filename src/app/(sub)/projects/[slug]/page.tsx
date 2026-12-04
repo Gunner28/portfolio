@@ -39,6 +39,9 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const others = projects.filter((p) => p.slug !== project.slug);
+  // Next featured project, wrapping round; non-featured pages lead into the first featured one.
+  const featured = projects.filter((p) => p.featured);
+  const next = featured[(featured.findIndex((p) => p.slug === project.slug) + 1) % featured.length];
 
   return (
     <article>
@@ -153,6 +156,23 @@ export default async function ProjectPage({
           <ContactActions />
         </div>
       </Reveal>
+
+      {next && next.slug !== project.slug && (
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group mt-16 block border border-wood-line bg-card p-6 sm:p-8 hover:border-brass transition-colors"
+        >
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Next project</p>
+          <p className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-foreground group-hover:text-brass-bright transition-colors">
+            {next.name} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+          </p>
+          {next.proof && (
+            <p className="mt-3 font-mono text-xs text-brass">
+              {next.proof.map((f) => `${f.value} ${f.label}`).join("  ·  ")}
+            </p>
+          )}
+        </Link>
+      )}
 
       {others.length > 0 && (
         <Reveal delay={80}>
