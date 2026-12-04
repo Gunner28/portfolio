@@ -2,9 +2,9 @@
 // nav entry, palette command, and sitemap entry all disappear together.
 export const site = {
   url: "https://portfolio-kappa-teal-68.vercel.app",
-  title: "Gagan Purushotham — Data Scientist & AI Engineer",
+  title: "Gagan Purushotham — AI Engineer",
   description:
-    "Portfolio of Gagan Purushotham — data science, machine learning, and computer vision projects. Based in Melbourne, Australia.",
+    "Portfolio of Gagan Purushotham — AI engineering, data science and computer vision projects, each with its measured results. Based in Melbourne, Australia.",
   lastPolished: "2026-07-16",
 };
 

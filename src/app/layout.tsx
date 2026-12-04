@@ -52,7 +52,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: "Data Scientist & AI Engineer",
+  jobTitle: "AI Engineer",
   email: `mailto:${profile.email}`,
   url: site.url,
   address: {
