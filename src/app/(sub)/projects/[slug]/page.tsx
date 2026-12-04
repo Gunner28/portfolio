@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProject, type ProjectStatus } from "@/data/projects";
 import Reveal from "@/components/Reveal";
+import ContactActions from "@/components/ContactActions";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -97,6 +98,20 @@ export default async function ProjectPage({
         )}
       </div>
 
+      {project.proof && (
+        <div
+          className="mt-8 grid gap-px bg-wood-line border border-wood-line"
+          style={{ gridTemplateColumns: `repeat(${project.proof.length}, minmax(0, 1fr))` }}
+        >
+          {project.proof.map((f) => (
+            <div key={f.label} className="bg-card px-4 py-5">
+              <span className="block font-serif text-2xl sm:text-4xl font-bold text-brass-bright">{f.value}</span>
+              <span className="mt-1 block text-xs text-muted leading-snug">{f.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="mt-10 h-px bg-wood-line" />
 
       <Reveal>
@@ -126,6 +141,18 @@ export default async function ProjectPage({
           </ul>
         </Reveal>
       )}
+
+      <Reveal delay={80}>
+        <div className="mt-16 border border-brass/60 bg-card p-6 sm:p-8">
+          <p className="font-serif text-xl sm:text-2xl font-bold text-foreground leading-snug">
+            Want this kind of work on your team?
+          </p>
+          <p className="mt-2 text-sm text-muted leading-relaxed">
+            Questions about {project.name.split(":")[0]} or a role you are hiring for: get in touch.
+          </p>
+          <ContactActions />
+        </div>
+      </Reveal>
 
       {others.length > 0 && (
         <Reveal delay={80}>
