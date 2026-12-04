@@ -5,7 +5,8 @@ export const site = {
   title: "Gagan Purushotham — AI Engineer",
   description:
     "Portfolio of Gagan Purushotham — AI engineering, data science and computer vision projects, each with its measured results. Based in Melbourne, Australia.",
-  lastPolished: "2026-07-16",
+  // Build date: pages are static, so this is the day the live site was last deployed.
+  lastPolished: new Date().toISOString().slice(0, 10),
 };
 
 export const features = {

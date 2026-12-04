@@ -29,9 +29,7 @@ export default function Archive() {
             <tr className="font-mono text-xs uppercase tracking-widest text-brass">
               <th className="py-3 pr-6 font-normal border-b border-wood-line">Year</th>
               <th className="py-3 pr-6 font-normal border-b border-wood-line">Project</th>
-              <th className="py-3 pr-6 font-normal border-b border-wood-line hidden sm:table-cell">
-                Built with
-              </th>
+              <th className="py-3 pr-6 font-normal border-b border-wood-line">Lead figure</th>
               <th className="py-3 font-normal border-b border-wood-line">Links</th>
             </tr>
           </thead>
@@ -48,11 +46,23 @@ export default function Archive() {
                   >
                     {p.name}
                   </Link>
-                </td>
-                <td className="py-4 pr-6 border-b border-wood-line hidden sm:table-cell">
-                  <span className="font-mono text-xs text-muted">
+                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-muted">
+                    {p.status === "in-progress" ? "In progress" : p.status}
+                    {p.github ? " · Open source" : p.repoPrivate ? " · Private repo" : ""}
+                  </span>
+                  <span className="mt-1 block font-mono text-[11px] text-muted/80 leading-relaxed">
                     {p.stack.join(" · ")}
                   </span>
+                </td>
+                <td className="py-4 pr-6 border-b border-wood-line">
+                  {p.proof ? (
+                    <>
+                      <span className="block font-serif text-lg font-bold text-brass-bright leading-none">{p.proof[0].value}</span>
+                      <span className="mt-1 block text-[11px] text-muted leading-tight">{p.proof[0].label}</span>
+                    </>
+                  ) : (
+                    <span className="text-xs text-muted">—</span>
+                  )}
                 </td>
                 <td className="py-4 border-b border-wood-line">
                   <div className="flex gap-3 font-mono text-xs">

@@ -61,8 +61,8 @@ export type Project = {
  *     point.
  *  3. Pest Detection: DEMOTED to featured: false on 2026-11-27, so it
  *     now appears only in /archive. Reasons: it remains an unverified
- *     placeholder written from CV copy alone, its github field points at
- *     the profile root rather than a repository, and its "75,000 pest
+ *     placeholder written from CV copy alone, its github field pointed at
+ *     the profile root rather than a repository (cleared 2026-12-04), and its "75,000 pest
  *     images" figure conflicts with the CV, which says "75,000 pest
  *     species" — almost certainly meaning 75,000 images across N
  *     species. Written below as images. CONFIRM, then re-feature. Its
@@ -188,7 +188,7 @@ export const projects: Project[] = [
       "Applied computer vision, CNNs, and data processing to translate AI research into practical solutions for sustainable agriculture.",
     ],
     stack: ["Computer Vision", "CNNs", "Python", "TensorFlow"],
-    github: "https://github.com/Gunner28",
+    github: "", // was the profile root, not a repository (note 3 above); removed 2026-12-04
     link: "",
   },
   {
