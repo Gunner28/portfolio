@@ -62,6 +62,19 @@ const extraPages = [
 // "November 2023 – January 2024" -> "Nov 2023 – Jan 2024": fits the date column on one line
 const shortPeriod = (p: string) => p.replace(/\b([A-Z][a-z]{2})[a-z]+/g, "$1");
 
+// Dates as a library due-date stamp: brass ink box, slightly tilted, one line per date
+function Stamp({ lines }: { lines: string[] }) {
+  return (
+    <div>
+      <p className="inline-block -rotate-2 border-2 border-brass/70 px-2 py-1 text-center text-xs font-medium uppercase tracking-widest leading-snug text-brass">
+        {lines.map((l) => (
+          <span key={l} className="block">{l}</span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
 function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 flex flex-col gap-2">
@@ -221,17 +234,18 @@ export default function Home() {
 
       <section id="experience" className="scroll-mt-24">
         <SectionHeader title="Experience" />
+        <p className="-mt-6 mb-4 text-xs text-brass tracking-widest uppercase">Borrowing record</p>
         <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
           {experience.map((job) => (
             <Reveal key={job.title + job.company}>
-              <div className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-2 py-8">
-                <div className="text-xs text-muted leading-relaxed">
-                  <p className="text-brass">{shortPeriod(job.period)}</p>
-                  <p>{job.location}</p>
-                </div>
+              <div className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-3 py-8">
+                <Stamp lines={shortPeriod(job.period).split(" – ")} />
                 <div>
                   <h3 className="font-serif text-xl font-semibold text-foreground leading-snug">{job.title}</h3>
-                  <p className="mt-0.5 text-sm font-medium text-brass-bright">{job.company}</p>
+                  <p className="mt-0.5 text-sm">
+                    <span className="font-medium text-brass-bright">{job.company}</span>
+                    <span className="text-muted"> · {job.location}</span>
+                  </p>
                   <Bullets items={job.bullets.slice(0, 3)} />
                   {job.bullets.length > 3 && (
                     <details className="group/more mt-2">
@@ -253,7 +267,7 @@ export default function Home() {
           <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
             {education.map((edu) => (
               <div key={edu.school} className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-1 py-5">
-                <p className="text-xs text-brass leading-relaxed">{shortPeriod(edu.period)}</p>
+                <Stamp lines={shortPeriod(edu.period).split(" – ")} />
                 <div>
                   <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{edu.program}, {edu.field}</h4>
                   <p className="mt-0.5 text-sm text-muted">{edu.school}</p>
@@ -262,7 +276,7 @@ export default function Home() {
             ))}
             {certifications.map((cert) => (
               <div key={cert.name} className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-1 py-5">
-                <p className="text-xs text-brass leading-relaxed">Certification</p>
+                <Stamp lines={["Certified"]} />
                 <div>
                   <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{cert.name}</h4>
                   <p className="mt-0.5 text-sm text-muted">{cert.issuer}</p>
