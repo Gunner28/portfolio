@@ -28,7 +28,7 @@ function SectionHeader({ title }: { title: string }) {
 const capabilityAreas = [
   { area: "AI agents & LLM apps", tools: ["Claude Code", "RAG", "FAISS", "sentence-transformers", "Gemini API"] },
   { area: "Computer vision", tools: ["Computer Vision", "OpenCV", "YOLOv8", "SSD MobileNet", "MOT17", "Tesseract OCR"] },
-  { area: "Measurement & evaluation", tools: ["Evaluation", "TrackEval", "Observability"] },
+  { area: "Measurement & evaluation", tools: ["TrackEval", "psutil"] },
   { area: "Software & data engineering", tools: ["Python", "FastAPI", "SQLite", "SQLAlchemy", "Streamlit", "TypeScript", "Vite"] },
 ].map((c) => ({
   ...c,

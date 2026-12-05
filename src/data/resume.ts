@@ -8,7 +8,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/gagan-purushotham-5a6478218/",
   github: "https://github.com/Gunner28",
   // Chosen by Gagan 2026-12-05 (draft A). Facts: degree from CV + chat; employers and "AI agents" from experience below.
-  bio: "I'm an AI engineer with a Master of Data Science in Artificial Intelligence from La Trobe University. I build AI systems and then measure them against a public benchmark, a test suite or a set of test questions, and each project page shows how its numbers were measured. Before this I worked on computer vision at COMVIVA, security assessment at Practera, and automation with AI agents at Turtle Down Under.",
+  bio: "I'm an AI engineer with a Master of Data Science in Artificial Intelligence from La Trobe University. Before this I worked on computer vision at COMVIVA, security assessment at Practera, and automation with AI agents at Turtle Down Under.",
 };
 
 export const skills = [
@@ -74,7 +74,6 @@ export const experience = [
     bullets: [
       "Assessed client security controls against ISO 27001, Essential Eight, and SOC 2, uncovering 10+ control gaps and prioritising remediation actions.",
       "Executed vulnerability assessments and penetration testing across 8+ environments, identifying critical weaknesses and reducing high-risk exposure.",
-      "Collaborated with cross-functional teams to establish security measures across client-facing operations.",
     ],
   },
   {
