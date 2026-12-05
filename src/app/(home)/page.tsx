@@ -76,31 +76,6 @@ export default function Home() {
         <Reveal>
           <p className="text-sm text-foreground/80 leading-relaxed">{profile.bio}</p>
         </Reveal>
-
-        <Reveal delay={80}>
-          <h3 className="mt-12 text-xs text-brass tracking-widest mb-4">SKILLS, WITH THE PROOF</h3>
-          <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
-            {capabilityAreas.map((c) => (
-              <div key={c.area} className="grid sm:grid-cols-[1fr_1.4fr] gap-2 sm:gap-6 py-4">
-                <div>
-                  <h4 className="font-serif text-lg font-semibold text-foreground">{c.area}</h4>
-                  <p className="mt-1 text-xs text-foreground/70 leading-relaxed">{c.tools.join(" · ")}</p>
-                </div>
-                <div className="flex flex-wrap content-start gap-2">
-                  {c.projects.map((p) => (
-                    <Link
-                      key={p.slug}
-                      href={`/projects/${p.slug}`}
-                      className="text-xs px-2.5 py-1 border border-wood-line text-brass hover:text-brass-bright hover:border-brass transition-colors"
-                    >
-                      {p.name.split(":")[0]} →
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </section>
 
       <section id="projects" className="scroll-mt-24 pb-8">
@@ -215,6 +190,31 @@ export default function Home() {
                 <h4 className="font-serif text-lg font-semibold text-foreground leading-snug">{cert.name}</h4>
                 <p className="mt-3 text-xs text-muted">{cert.issuer} · Certification</p>
               </article>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <h3 className="mt-14 text-xs text-brass tracking-widest mb-4">SKILLS, WITH THE PROOF</h3>
+          <div className="flex flex-col divide-y divide-wood-line border-y border-wood-line">
+            {capabilityAreas.map((c) => (
+              <div key={c.area} className="grid sm:grid-cols-[1fr_1.4fr] gap-2 sm:gap-6 py-4">
+                <div>
+                  <h4 className="font-serif text-lg font-semibold text-foreground">{c.area}</h4>
+                  <p className="mt-1 text-xs text-foreground/70 leading-relaxed">{c.tools.join(" · ")}</p>
+                </div>
+                <div className="flex flex-wrap content-start gap-2">
+                  {c.projects.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/projects/${p.slug}`}
+                      className="text-xs px-2.5 py-1 border border-wood-line text-brass hover:text-brass-bright hover:border-brass transition-colors"
+                    >
+                      {p.name.split(":")[0]} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </Reveal>

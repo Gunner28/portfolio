@@ -139,7 +139,7 @@ export const projects: Project[] = [
       "Model ID pinned to a known-stable gemini-2.0-flash with an env-var override, after a docs source was caught hallucinating both a model ID and an SDK method.",
     ],
     stack: ["Python", "RAG", "FAISS", "sentence-transformers", "Gemini API", "Evaluation"],
-    proof: [{ value: "100%", label: "Hit Rate@5 on 8 golden questions" }, { value: "0.754", label: "MRR" }, { value: "$0", label: "running cost" }],
+    proof: [{ value: "0.754", label: "MRR" }, { value: "100%", label: "Hit Rate@5 on 8 golden questions" }, { value: "$0", label: "running cost" }],
     github: "https://github.com/Gunner28/rag-research-assistant",
     link: "",
   },
